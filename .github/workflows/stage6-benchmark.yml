@@ -1,0 +1,87 @@
+name: Stage 6 held-out modality benchmark
+
+on:
+  push:
+    branches: [feature/stage-6-multimodal]
+
+permissions:
+  contents: read
+
+jobs:
+  inference:
+    if: contains(github.event.head_commit.message, '[run-stage6]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up the CPU runtime and pinned weights
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-eng
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -e .
+          mkdir -p artifacts/llm/llama artifacts/vision
+          .venv/bin/python -c 'from pathlib import Path; import json; Path("artifacts/vision/frozen.json").write_text(json.dumps(json.load(open("evaluation/modalities_dev.json"))["config"]))'
+          REV=$(.venv/bin/python -c 'import json; print(json.load(open("artifacts/vision/frozen.json"))["model_revision"])')
+          printf '%s\n' "$REV" > artifacts/vision/revision
+          for file in SmolVLM-500M-Instruct-Q8_0.gguf mmproj-SmolVLM-500M-Instruct-Q8_0.gguf; do
+            curl -fsSL --retry 3 --max-time 150 "https://huggingface.co/ggml-org/SmolVLM-500M-Instruct-GGUF/resolve/$REV/$file" -o "artifacts/vision/$file"
+          done
+          curl -fsSL --retry 3 --max-time 100 https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz -o artifacts/llm/llama.tar.gz
+          .venv/bin/python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          config = json.loads(Path('artifacts/vision/frozen.json').read_text())
+          paths = {Path('artifacts/vision') / name: digest for name, digest in config['weights_sha256'].items()}
+          paths[Path('artifacts/llm/llama.tar.gz')] = config['runtime_sha256']
+          for path, digest in paths.items():
+              with path.open('rb') as file:
+                  if hashlib.file_digest(file, 'sha256').hexdigest() != digest:
+                      raise ValueError(f'Unexpected SHA-256 for {path.name}')
+          PY
+          tar -xzf artifacts/llm/llama.tar.gz -C artifacts/llm/llama
+      - name: Predict the held-out shard without loading labels
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          artifacts/llm/llama/llama-b13368/llama-server -m artifacts/vision/SmolVLM-500M-Instruct-Q8_0.gguf --mmproj artifacts/vision/mmproj-SmolVLM-500M-Instruct-Q8_0.gguf -ngl 0 -t 2 -c 4096 -np 1 --host 127.0.0.1 --port 8082 > artifacts/vision/server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 25 --retry-all-errors --retry-delay 1 http://127.0.0.1:8082/health
+          .venv/bin/python -u scripts/benchmark_modalities.py predict --split test --shard "$SHARD" --shards 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage6-predictions-${{ matrix.shard }}
+          path: artifacts/vision/test/*.json
+          retention-days: 1
+          if-no-files-found: error
+
+  score:
+    needs: inference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage6-predictions-*
+          path: artifacts/vision/test
+          merge-multiple: true
+      - name: Score the complete paired set
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -e .
+          .venv/bin/python -m document_intelligence.prepare_cuad --fetch
+          git diff --exit-code -- evaluation/cuad_split.json
+          .venv/bin/python scripts/benchmark_modalities.py score --split test --report artifacts/vision/modalities_test.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage6-metrics
+          path: artifacts/vision/modalities_test.json
+          retention-days: 1
+          if-no-files-found: error
