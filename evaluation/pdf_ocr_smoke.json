@@ -1,0 +1,99 @@
+{
+  "cuad_revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+  "documents": [
+    {
+      "id": "2themartcominc199908261012gex10106700288ex1010cobrandingagreementagencyagreement",
+      "methods": {
+        "native": {
+          "pages_with_text": 2,
+          "seconds": 0.069
+        },
+        "ocr": {
+          "pages_with_text": 2,
+          "seconds": 5.987
+        }
+      },
+      "pages": [
+        {
+          "native_characters": 3189,
+          "ocr_characters": 3212,
+          "page": 1,
+          "token_agreement": 0.9971
+        },
+        {
+          "native_characters": 3077,
+          "ocr_characters": 3102,
+          "page": 2,
+          "token_agreement": 0.9969
+        }
+      ],
+      "pdf_sha256": "db445255a65067160b9e9a7cf23afbd3379a715d000b0576fa8e7f64982e523c",
+      "source": "CUAD_v1/full_contract_pdf/Part_I/Co_Branding/2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement.pdf"
+    },
+    {
+      "id": "adurobiotechinc06022020ex107consultingagreement",
+      "methods": {
+        "native": {
+          "pages_with_text": 2,
+          "seconds": 0.063
+        },
+        "ocr": {
+          "pages_with_text": 2,
+          "seconds": 4.871
+        }
+      },
+      "pages": [
+        {
+          "native_characters": 3335,
+          "ocr_characters": 3346,
+          "page": 1,
+          "token_agreement": 0.9972
+        },
+        {
+          "native_characters": 4295,
+          "ocr_characters": 4301,
+          "page": 2,
+          "token_agreement": 0.9985
+        }
+      ],
+      "pdf_sha256": "18fc8a33dd82875ef8f31bd70d70d4bd96572d5d9730a6ac31a71cef1200aaea",
+      "source": "CUAD_v1/full_contract_pdf/Part_II/Commercial Contracts (Part II-A)/Consulting Agreements/ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT.PDF"
+    },
+    {
+      "id": "abilityinc06152020ex425servicesagreement",
+      "methods": {
+        "native": {
+          "pages_with_text": 2,
+          "seconds": 0.06
+        },
+        "ocr": {
+          "pages_with_text": 2,
+          "seconds": 4.255
+        }
+      },
+      "pages": [
+        {
+          "native_characters": 2596,
+          "ocr_characters": 2606,
+          "page": 1,
+          "token_agreement": 0.9976
+        },
+        {
+          "native_characters": 3568,
+          "ocr_characters": 3575,
+          "page": 2,
+          "token_agreement": 1.0
+        }
+      ],
+      "pdf_sha256": "03ecee0bc7fe7765c7d74f31f91c43aaeed5fd9bd5791ab2ece37a6f9286098c",
+      "source": "CUAD_v1/full_contract_pdf/Part_III/Service/ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT.PDF"
+    }
+  ],
+  "max_pages_per_contract": 2,
+  "ocr_dpi": 300,
+  "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39",
+  "poppler": "pdftotext version 24.02.0",
+  "python": "3.14.2",
+  "run_utc": "2026-12-24T22:29:57+00:00",
+  "tesseract": "tesseract 5.3.4"
+}
