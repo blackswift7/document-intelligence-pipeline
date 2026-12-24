@@ -45,3 +45,15 @@ In another shell:
 Input PDFs, model files and raw outputs stay in ignored directories. The model source and license are available on the [SmolVLM model card](https://huggingface.co/ggml-org/SmolVLM-500M-Instruct-GGUF).
 
 The repository workflow uses 12 standard Ubuntu shards with per-job timeouts, then scores the combined set. Its invocation is restricted to the Stage 6 branch and the explicit [run-stage6] marker in the head commit message. Predictions are transferred as private one-day Actions artifacts; only aggregate metrics are committed. The initial compact development configuration reached the output cap, so it was discarded before freezing.
+
+## Observed held-out result
+
+The [successful workflow](https://github.com/blackswift7/document-intelligence-pipeline/actions/runs/51683768908) processed 102 paired held-out contracts. Estimated rounded standard-runner usage was 75 minutes across 13 jobs, using job start and completion timestamps. Refer to GitHub billing for authoritative usage.
+
+| Route | Precision | Recall | F1 | Exact field accuracy | Unverified claims | Total input + inference seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| native | 16.56% | 20.83% | 18.45% | 15.97% | 401/490 | 1036.3 |
+| ocr | 13.87% | 17.19% | 15.35% | 13.17% | 408/485 | 1238.5 |
+| vision | 5.66% | 6.51% | 6.05% | 4.99% | 419/450 | 1578.2 |
+
+The [aggregate JSON report](../evaluation/modalities_test.json) includes contract coverage, per-field confusion counts, malformed responses, model token counts, and the frozen configuration.

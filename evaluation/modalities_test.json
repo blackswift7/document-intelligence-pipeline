@@ -1,0 +1,277 @@
+{
+  "config": {
+    "cuad_manifest_sha256": "e4f258c214004693d6563ea1b040b3d1ef9beace406353f75896f49bc3f314cc",
+    "model": "ggml-org/SmolVLM-500M-Instruct-GGUF",
+    "model_revision": "72e986006ef53e37cdd3f6d4241c90b0f01df376",
+    "protocol": {
+      "context_tokens": 4096,
+      "max_tokens": 144,
+      "ocr_dpi": 300,
+      "page": 1,
+      "seed": 42,
+      "temperature": 0,
+      "text_max_characters": 3000,
+      "threads": 2,
+      "vision_long_edge_px": 896
+    },
+    "runner_sha256": "671f2f42b5f7bd31089fb37181b6db76d091c26146f3f5516962d883038812aa",
+    "runtime_sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+    "weights_sha256": {
+      "SmolVLM-500M-Instruct-Q8_0.gguf": "9d4612de6a42214499e301494a3ecc2be0abdd9de44e663bda63f1152fad1bf4",
+      "mmproj-SmolVLM-500M-Instruct-Q8_0.gguf": "d1eb8b6b23979205fdf63703ed10f788131a3f812c7b1f72e0119d5d81295150"
+    }
+  },
+  "contracts": 102,
+  "routes": {
+    "native": {
+      "claims": 490,
+      "fields": {
+        "agreement_date": {
+          "accuracy": 0.457447,
+          "eligible": 94,
+          "exact": 43,
+          "f1": 0.485876,
+          "fn": 42,
+          "fp": 49,
+          "precision": 0.467391,
+          "recall": 0.505882,
+          "tp": 43
+        },
+        "document_name": {
+          "accuracy": 0.196078,
+          "eligible": 102,
+          "exact": 20,
+          "f1": 0.2,
+          "fn": 82,
+          "fp": 78,
+          "precision": 0.204082,
+          "recall": 0.196078,
+          "tp": 20
+        },
+        "governing_law": {
+          "accuracy": 0.078431,
+          "eligible": 102,
+          "exact": 8,
+          "f1": 0.088889,
+          "fn": 74,
+          "fp": 90,
+          "precision": 0.081633,
+          "recall": 0.097561,
+          "tp": 8
+        },
+        "parties": {
+          "accuracy": 0.088235,
+          "eligible": 102,
+          "exact": 9,
+          "f1": 0.09,
+          "fn": 93,
+          "fp": 89,
+          "precision": 0.091837,
+          "recall": 0.088235,
+          "tp": 9
+        },
+        "renewal_notice_period": {
+          "accuracy": 0.0,
+          "eligible": 101,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 13,
+          "fp": 97,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "inference_seconds": 1031.654,
+      "input_seconds": 4.676,
+      "malformed_responses": 4,
+      "micro": {
+        "accuracy": 0.159681,
+        "eligible": 501,
+        "exact": 80,
+        "f1": 0.184544,
+        "fn": 304,
+        "fp": 403,
+        "precision": 0.165631,
+        "recall": 0.208333,
+        "tp": 80
+      },
+      "paid_api_cost_usd": 0,
+      "two_vcpu_core_hours_proxy": 0.57574,
+      "unverified_claim_rate": 0.818367,
+      "unverified_claims": 401,
+      "usage_tokens": {
+        "completion_tokens": 10855,
+        "prompt_tokens": 69741,
+        "total_tokens": 80596
+      }
+    },
+    "ocr": {
+      "claims": 485,
+      "fields": {
+        "agreement_date": {
+          "accuracy": 0.361702,
+          "eligible": 94,
+          "exact": 34,
+          "f1": 0.390805,
+          "fn": 51,
+          "fp": 55,
+          "precision": 0.382022,
+          "recall": 0.4,
+          "tp": 34
+        },
+        "document_name": {
+          "accuracy": 0.176471,
+          "eligible": 102,
+          "exact": 18,
+          "f1": 0.180905,
+          "fn": 84,
+          "fp": 79,
+          "precision": 0.185567,
+          "recall": 0.176471,
+          "tp": 18
+        },
+        "governing_law": {
+          "accuracy": 0.078431,
+          "eligible": 102,
+          "exact": 8,
+          "f1": 0.089385,
+          "fn": 74,
+          "fp": 89,
+          "precision": 0.082474,
+          "recall": 0.097561,
+          "tp": 8
+        },
+        "parties": {
+          "accuracy": 0.058824,
+          "eligible": 102,
+          "exact": 6,
+          "f1": 0.060302,
+          "fn": 96,
+          "fp": 91,
+          "precision": 0.061856,
+          "recall": 0.058824,
+          "tp": 6
+        },
+        "renewal_notice_period": {
+          "accuracy": 0.0,
+          "eligible": 101,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 13,
+          "fp": 96,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "inference_seconds": 1035.147,
+      "input_seconds": 203.335,
+      "malformed_responses": 5,
+      "micro": {
+        "accuracy": 0.131737,
+        "eligible": 501,
+        "exact": 66,
+        "f1": 0.153488,
+        "fn": 318,
+        "fp": 410,
+        "precision": 0.138655,
+        "recall": 0.171875,
+        "tp": 66
+      },
+      "paid_api_cost_usd": 0,
+      "two_vcpu_core_hours_proxy": 0.68805,
+      "unverified_claim_rate": 0.841237,
+      "unverified_claims": 408,
+      "usage_tokens": {
+        "completion_tokens": 10901,
+        "prompt_tokens": 69936,
+        "total_tokens": 80837
+      }
+    },
+    "vision": {
+      "claims": 450,
+      "fields": {
+        "agreement_date": {
+          "accuracy": 0.010638,
+          "eligible": 94,
+          "exact": 1,
+          "f1": 0.011905,
+          "fn": 84,
+          "fp": 82,
+          "precision": 0.012048,
+          "recall": 0.011765,
+          "tp": 1
+        },
+        "document_name": {
+          "accuracy": 0.186275,
+          "eligible": 102,
+          "exact": 19,
+          "f1": 0.197917,
+          "fn": 83,
+          "fp": 71,
+          "precision": 0.211111,
+          "recall": 0.186275,
+          "tp": 19
+        },
+        "governing_law": {
+          "accuracy": 0.039216,
+          "eligible": 102,
+          "exact": 4,
+          "f1": 0.046512,
+          "fn": 78,
+          "fp": 86,
+          "precision": 0.044444,
+          "recall": 0.04878,
+          "tp": 4
+        },
+        "parties": {
+          "accuracy": 0.0,
+          "eligible": 102,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 102,
+          "fp": 90,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "renewal_notice_period": {
+          "accuracy": 0.009901,
+          "eligible": 101,
+          "exact": 1,
+          "f1": 0.019608,
+          "fn": 12,
+          "fp": 88,
+          "precision": 0.011236,
+          "recall": 0.076923,
+          "tp": 1
+        }
+      },
+      "inference_seconds": 1567.898,
+      "input_seconds": 10.335,
+      "malformed_responses": 12,
+      "micro": {
+        "accuracy": 0.0499,
+        "eligible": 501,
+        "exact": 25,
+        "f1": 0.060533,
+        "fn": 359,
+        "fp": 417,
+        "precision": 0.056561,
+        "recall": 0.065104,
+        "tp": 25
+      },
+      "paid_api_cost_usd": 0,
+      "two_vcpu_core_hours_proxy": 0.8768,
+      "unverified_claim_rate": 0.931111,
+      "unverified_claims": 419,
+      "usage_tokens": {
+        "completion_tokens": 11405,
+        "prompt_tokens": 33354,
+        "total_tokens": 44759
+      }
+    }
+  },
+  "split": "test"
+}
