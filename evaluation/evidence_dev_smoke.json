@@ -1,0 +1,214 @@
+{
+  "documents": 3,
+  "prediction_runs": 9,
+  "predictions_sha256": "35cc6363a440c43a507ff1f9f9ec2cfe2659856d9495a2197ef607941bc4abb9",
+  "pydantic": "2.12.5",
+  "runs": [
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "verified_reference_match",
+        "document_name": "verified_reference_match",
+        "governing_law": "verified_reference_match",
+        "parties": "verified_reference_mismatch",
+        "renewal_notice_period": "unsupported_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 1,
+        "verified_reference_match": 3,
+        "verified_reference_mismatch": 1
+      },
+      "id": "2themartcominc199908261012gex10106700288ex1010cobrandingagreementagencyagreement",
+      "statuses": {
+        "agreement_date": "verified",
+        "document_name": "verified",
+        "governing_law": "verified",
+        "parties": "verified",
+        "renewal_notice_period": "unsupported"
+      },
+      "variant": "baseline"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "verified_reference_match",
+        "document_name": "verified_reference_match",
+        "governing_law": "verified_reference_match",
+        "parties": "verified_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "verified_reference_match": 3,
+        "verified_reference_mismatch": 1
+      },
+      "id": "2themartcominc199908261012gex10106700288ex1010cobrandingagreementagencyagreement",
+      "statuses": {
+        "agreement_date": "verified",
+        "document_name": "verified",
+        "governing_law": "verified",
+        "parties": "verified",
+        "renewal_notice_period": "missing"
+      },
+      "variant": "guided_prompt"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "verified_reference_match",
+        "document_name": "verified_reference_match",
+        "governing_law": "unsupported_reference_mismatch",
+        "parties": "verified_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 1,
+        "verified_reference_match": 2,
+        "verified_reference_mismatch": 1
+      },
+      "id": "2themartcominc199908261012gex10106700288ex1010cobrandingagreementagencyagreement",
+      "statuses": {
+        "agreement_date": "verified",
+        "document_name": "verified",
+        "governing_law": "unsupported",
+        "parties": "verified",
+        "renewal_notice_period": "missing"
+      },
+      "variant": "guided_ranked"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "verified_reference_match",
+        "document_name": "verified_reference_match",
+        "governing_law": "unsupported_reference_mismatch",
+        "parties": "unsupported_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 2,
+        "verified_reference_match": 2
+      },
+      "id": "adurobiotechinc06022020ex107consultingagreement",
+      "statuses": {
+        "agreement_date": "verified",
+        "document_name": "verified",
+        "governing_law": "unsupported",
+        "parties": "unsupported",
+        "renewal_notice_period": "invalid"
+      },
+      "variant": "baseline"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "verified_reference_match",
+        "document_name": "verified_reference_match",
+        "governing_law": "unsupported_reference_mismatch",
+        "parties": "unsupported_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 2,
+        "verified_reference_match": 2
+      },
+      "id": "adurobiotechinc06022020ex107consultingagreement",
+      "statuses": {
+        "agreement_date": "verified",
+        "document_name": "verified",
+        "governing_law": "unsupported",
+        "parties": "unsupported",
+        "renewal_notice_period": "missing"
+      },
+      "variant": "guided_prompt"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "verified_reference_match",
+        "document_name": "verified_reference_match",
+        "governing_law": "unsupported_reference_mismatch",
+        "parties": "unsupported_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 2,
+        "verified_reference_match": 2
+      },
+      "id": "adurobiotechinc06022020ex107consultingagreement",
+      "statuses": {
+        "agreement_date": "verified",
+        "document_name": "verified",
+        "governing_law": "unsupported",
+        "parties": "unsupported",
+        "renewal_notice_period": "missing"
+      },
+      "variant": "guided_ranked"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "verified_reference_match",
+        "document_name": "verified_reference_match",
+        "governing_law": "unsupported_reference_mismatch",
+        "renewal_notice_period": "unsupported_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 2,
+        "verified_reference_match": 2
+      },
+      "id": "abilityinc06152020ex425servicesagreement",
+      "statuses": {
+        "agreement_date": "verified",
+        "document_name": "verified",
+        "governing_law": "unsupported",
+        "parties": "invalid",
+        "renewal_notice_period": "unsupported"
+      },
+      "variant": "baseline"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "unsupported_reference_mismatch",
+        "document_name": "verified_reference_match",
+        "governing_law": "unsupported_reference_mismatch",
+        "parties": "verified_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 2,
+        "verified_reference_match": 1,
+        "verified_reference_mismatch": 1
+      },
+      "id": "abilityinc06152020ex425servicesagreement",
+      "statuses": {
+        "agreement_date": "unsupported",
+        "document_name": "verified",
+        "governing_law": "unsupported",
+        "parties": "verified",
+        "renewal_notice_period": "missing"
+      },
+      "variant": "guided_prompt"
+    },
+    {
+      "candidate_reference_comparison": {
+        "agreement_date": "unsupported_reference_mismatch",
+        "document_name": "verified_reference_match",
+        "governing_law": "unsupported_reference_mismatch",
+        "parties": "verified_reference_mismatch"
+      },
+      "candidate_reference_counts": {
+        "unsupported_reference_mismatch": 2,
+        "verified_reference_match": 1,
+        "verified_reference_mismatch": 1
+      },
+      "id": "abilityinc06152020ex425servicesagreement",
+      "statuses": {
+        "agreement_date": "unsupported",
+        "document_name": "verified",
+        "governing_law": "unsupported",
+        "parties": "verified",
+        "renewal_notice_period": "missing"
+      },
+      "variant": "guided_ranked"
+    }
+  ],
+  "split": "development",
+  "totals": {
+    "invalid": 2,
+    "missing": 6,
+    "rejected_quote_mutations": 23,
+    "unsupported": 14,
+    "unsupported_reference_mismatch": 14,
+    "verified": 23,
+    "verified_citation_replays": 23,
+    "verified_reference_match": 18,
+    "verified_reference_mismatch": 5
+  }
+}

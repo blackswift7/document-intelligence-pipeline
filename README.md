@@ -27,3 +27,7 @@ See the [PDF and OCR baseline](docs/pdf_ocr.md) for tool setup, CLI examples, an
 ## Local LLM extraction
 
 See the [local LLM baseline](docs/llm_baseline.md) for running Qwen on CPU and comparing prompts on CUAD development contracts.
+
+## Validation and project decisions
+
+See [validation and page evidence](docs/evidence_validation.md) and the [project trade-offs](docs/tradeoffs.md).
