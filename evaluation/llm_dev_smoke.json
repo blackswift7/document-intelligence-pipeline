@@ -1,0 +1,260 @@
+{
+  "field_counts": {
+    "baseline": {
+      "agreement_date": {
+        "eligible": 3,
+        "exact_matches": 1,
+        "exact_present_matches": 1,
+        "format_failure": 2,
+        "predicted_present": 1,
+        "reference_present": 3
+      },
+      "document_name": {
+        "eligible": 3,
+        "exact_matches": 1,
+        "exact_present_matches": 1,
+        "format_failure": 2,
+        "predicted_present": 1,
+        "reference_present": 3
+      },
+      "governing_law": {
+        "eligible": 3,
+        "exact_matches": 1,
+        "exact_present_matches": 1,
+        "format_failure": 2,
+        "predicted_present": 1,
+        "reference_present": 3
+      },
+      "parties": {
+        "eligible": 3,
+        "format_failure": 2,
+        "predicted_present": 1,
+        "reference_present": 3
+      },
+      "renewal_notice_period": {
+        "eligible": 3,
+        "format_failure": 2,
+        "predicted_present": 1,
+        "reference_present": 1
+      }
+    },
+    "guided_prompt": {
+      "agreement_date": {
+        "eligible": 3,
+        "exact_matches": 2,
+        "exact_present_matches": 2,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "document_name": {
+        "eligible": 3,
+        "exact_matches": 3,
+        "exact_present_matches": 3,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "governing_law": {
+        "eligible": 3,
+        "exact_matches": 1,
+        "exact_present_matches": 1,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "parties": {
+        "eligible": 3,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "renewal_notice_period": {
+        "eligible": 3,
+        "exact_matches": 2,
+        "reference_present": 1
+      }
+    },
+    "guided_ranked": {
+      "agreement_date": {
+        "eligible": 3,
+        "exact_matches": 2,
+        "exact_present_matches": 2,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "document_name": {
+        "eligible": 3,
+        "exact_matches": 3,
+        "exact_present_matches": 3,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "governing_law": {
+        "eligible": 3,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "parties": {
+        "eligible": 3,
+        "predicted_present": 3,
+        "reference_present": 3
+      },
+      "renewal_notice_period": {
+        "eligible": 3,
+        "exact_matches": 2,
+        "reference_present": 1
+      }
+    }
+  },
+  "input_method": "native",
+  "llama_cpp": "b13368",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF (Q4_K_M)",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "run_utc": "2026-12-24T22:37:13+00:00",
+  "runs": [
+    {
+      "context_characters": 6000,
+      "format_ok": true,
+      "id": "2themartcominc199908261012gex10106700288ex1010cobrandingagreementagencyagreement",
+      "inference_seconds": 52.335,
+      "pdf_pages": 9,
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 1593,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 1692
+      },
+      "variant": "baseline"
+    },
+    {
+      "context_characters": 6000,
+      "format_ok": true,
+      "id": "2themartcominc199908261012gex10106700288ex1010cobrandingagreementagencyagreement",
+      "inference_seconds": 53.195,
+      "pdf_pages": 9,
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 1697,
+        "prompt_tokens_details": {
+          "cached_tokens": 61
+        },
+        "total_tokens": 1781
+      },
+      "variant": "guided_prompt"
+    },
+    {
+      "context_characters": 5921,
+      "format_ok": true,
+      "id": "2themartcominc199908261012gex10106700288ex1010cobrandingagreementagencyagreement",
+      "inference_seconds": 46.002,
+      "pdf_pages": 9,
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 1587,
+        "prompt_tokens_details": {
+          "cached_tokens": 228
+        },
+        "total_tokens": 1681
+      },
+      "variant": "guided_ranked"
+    },
+    {
+      "context_characters": 6000,
+      "format_ok": false,
+      "id": "adurobiotechinc06022020ex107consultingagreement",
+      "inference_seconds": 44.326,
+      "pdf_pages": 4,
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 1385,
+        "prompt_tokens_details": {
+          "cached_tokens": 61
+        },
+        "total_tokens": 1483
+      },
+      "variant": "baseline"
+    },
+    {
+      "context_characters": 6000,
+      "format_ok": true,
+      "id": "adurobiotechinc06022020ex107consultingagreement",
+      "inference_seconds": 45.058,
+      "pdf_pages": 4,
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 1489,
+        "prompt_tokens_details": {
+          "cached_tokens": 61
+        },
+        "total_tokens": 1571
+      },
+      "variant": "guided_prompt"
+    },
+    {
+      "context_characters": 5920,
+      "format_ok": true,
+      "id": "adurobiotechinc06022020ex107consultingagreement",
+      "inference_seconds": 40.333,
+      "pdf_pages": 4,
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 1435,
+        "prompt_tokens_details": {
+          "cached_tokens": 225
+        },
+        "total_tokens": 1517
+      },
+      "variant": "guided_ranked"
+    },
+    {
+      "context_characters": 6000,
+      "format_ok": false,
+      "id": "abilityinc06152020ex425servicesagreement",
+      "inference_seconds": 55.67,
+      "pdf_pages": 11,
+      "usage": {
+        "completion_tokens": 195,
+        "prompt_tokens": 1349,
+        "prompt_tokens_details": {
+          "cached_tokens": 61
+        },
+        "total_tokens": 1544
+      },
+      "variant": "baseline"
+    },
+    {
+      "context_characters": 6000,
+      "format_ok": true,
+      "id": "abilityinc06152020ex425servicesagreement",
+      "inference_seconds": 44.608,
+      "pdf_pages": 11,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 1453,
+        "prompt_tokens_details": {
+          "cached_tokens": 61
+        },
+        "total_tokens": 1540
+      },
+      "variant": "guided_prompt"
+    },
+    {
+      "context_characters": 5972,
+      "format_ok": true,
+      "id": "abilityinc06152020ex425servicesagreement",
+      "inference_seconds": 40.652,
+      "pdf_pages": 11,
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 1442,
+        "prompt_tokens_details": {
+          "cached_tokens": 227
+        },
+        "total_tokens": 1527
+      },
+      "variant": "guided_ranked"
+    }
+  ],
+  "runtime_archive_sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+  "split": "development"
+}

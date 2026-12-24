@@ -23,3 +23,7 @@ See the [CUAD data and evaluation design](docs/cuad.md) for the five reference f
 ## PDF text extraction and OCR
 
 See the [PDF and OCR baseline](docs/pdf_ocr.md) for tool setup, CLI examples, and the CUAD development smoke experiment.
+
+## Local LLM extraction
+
+See the [local LLM baseline](docs/llm_baseline.md) for running Qwen on CPU and comparing prompts on CUAD development contracts.
