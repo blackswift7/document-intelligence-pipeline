@@ -15,3 +15,7 @@ python3 -m venv .venv
 On Windows with PowerShell, create the environment with `python -m venv .venv` and use `.venv\Scripts\python.exe` and `.venv\Scripts\document-intelligence.exe` for the remaining commands.
 
 The initial CLI verifies installation. Contract extraction and evaluation are scheduled for later stages. Keep credentials, contract datasets, and generated outputs outside Git.
+
+## CUAD evaluation data
+
+See the [CUAD data and evaluation design](docs/cuad.md) for the five reference fields and reproducible development/test manifest.
