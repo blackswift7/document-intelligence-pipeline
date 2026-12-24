@@ -31,3 +31,7 @@ See the [local LLM baseline](docs/llm_baseline.md) for running Qwen on CPU and c
 ## Validation and project decisions
 
 See [validation and page evidence](docs/evidence_validation.md) and the [project trade-offs](docs/tradeoffs.md).
+
+## Paired modality benchmark
+
+See the [first-page benchmark protocol](docs/modalities.md) for the development pilot, held-out scoring rules, and reproduction commands.

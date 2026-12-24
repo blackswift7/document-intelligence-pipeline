@@ -1,0 +1,277 @@
+{
+  "config": {
+    "cuad_manifest_sha256": "e4f258c214004693d6563ea1b040b3d1ef9beace406353f75896f49bc3f314cc",
+    "model": "ggml-org/SmolVLM-500M-Instruct-GGUF",
+    "model_revision": "72e986006ef53e37cdd3f6d4241c90b0f01df376",
+    "protocol": {
+      "context_tokens": 4096,
+      "max_tokens": 144,
+      "ocr_dpi": 300,
+      "page": 1,
+      "seed": 42,
+      "temperature": 0,
+      "text_max_characters": 3000,
+      "threads": 2,
+      "vision_long_edge_px": 896
+    },
+    "runner_sha256": "671f2f42b5f7bd31089fb37181b6db76d091c26146f3f5516962d883038812aa",
+    "runtime_sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+    "weights_sha256": {
+      "SmolVLM-500M-Instruct-Q8_0.gguf": "9d4612de6a42214499e301494a3ecc2be0abdd9de44e663bda63f1152fad1bf4",
+      "mmproj-SmolVLM-500M-Instruct-Q8_0.gguf": "d1eb8b6b23979205fdf63703ed10f788131a3f812c7b1f72e0119d5d81295150"
+    }
+  },
+  "contracts": 3,
+  "routes": {
+    "native": {
+      "claims": 15,
+      "fields": {
+        "agreement_date": {
+          "accuracy": 0.333333,
+          "eligible": 3,
+          "exact": 1,
+          "f1": 0.333333,
+          "fn": 2,
+          "fp": 2,
+          "precision": 0.333333,
+          "recall": 0.333333,
+          "tp": 1
+        },
+        "document_name": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "governing_law": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "parties": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "renewal_notice_period": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "inference_seconds": 36.816,
+      "input_seconds": 0.126,
+      "malformed_responses": 0,
+      "micro": {
+        "accuracy": 0.066667,
+        "eligible": 15,
+        "exact": 1,
+        "f1": 0.071429,
+        "fn": 12,
+        "fp": 14,
+        "precision": 0.066667,
+        "recall": 0.076923,
+        "tp": 1
+      },
+      "paid_api_cost_usd": 0,
+      "two_vcpu_core_hours_proxy": 0.02052,
+      "unverified_claim_rate": 0.8,
+      "unverified_claims": 12,
+      "usage_tokens": {
+        "completion_tokens": 292,
+        "prompt_tokens": 2590,
+        "total_tokens": 2882
+      }
+    },
+    "ocr": {
+      "claims": 15,
+      "fields": {
+        "agreement_date": {
+          "accuracy": 0.666667,
+          "eligible": 3,
+          "exact": 2,
+          "f1": 0.666667,
+          "fn": 1,
+          "fp": 1,
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "tp": 2
+        },
+        "document_name": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "governing_law": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "parties": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "renewal_notice_period": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "inference_seconds": 40.052,
+      "input_seconds": 7.053,
+      "malformed_responses": 0,
+      "micro": {
+        "accuracy": 0.133333,
+        "eligible": 15,
+        "exact": 2,
+        "f1": 0.142857,
+        "fn": 11,
+        "fp": 13,
+        "precision": 0.133333,
+        "recall": 0.153846,
+        "tp": 2
+      },
+      "paid_api_cost_usd": 0,
+      "two_vcpu_core_hours_proxy": 0.02617,
+      "unverified_claim_rate": 0.733333,
+      "unverified_claims": 11,
+      "usage_tokens": {
+        "completion_tokens": 298,
+        "prompt_tokens": 2618,
+        "total_tokens": 2916
+      }
+    },
+    "vision": {
+      "claims": 15,
+      "fields": {
+        "agreement_date": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "document_name": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "governing_law": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "parties": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "renewal_notice_period": {
+          "accuracy": 0.0,
+          "eligible": 3,
+          "exact": 0,
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "inference_seconds": 47.7,
+      "input_seconds": 0.366,
+      "malformed_responses": 0,
+      "micro": {
+        "accuracy": 0.0,
+        "eligible": 15,
+        "exact": 0,
+        "f1": 0.0,
+        "fn": 13,
+        "fp": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "paid_api_cost_usd": 0,
+      "two_vcpu_core_hours_proxy": 0.0267,
+      "unverified_claim_rate": 0.933333,
+      "unverified_claims": 14,
+      "usage_tokens": {
+        "completion_tokens": 326,
+        "prompt_tokens": 981,
+        "total_tokens": 1307
+      }
+    }
+  },
+  "split": "development"
+}
