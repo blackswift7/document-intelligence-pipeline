@@ -1,37 +1,63 @@
-# document-intelligence-pipeline
-Learning project: extracting and validating structured data from commercial contracts, with reproducible evaluations.
+# Document Intelligence Pipeline
 
-## Development setup
+An end-to-end Python portfolio project that turns commercial contract PDFs into structured JSON with page-level evidence. It compares native PDF text, OCR and direct image input, and keeps model candidates separate from values accepted by the evidence policy.
 
-Use Python 3.11 or newer. In GitHub Codespaces or another Bash environment:
+## Run the demo
 
-```bash
+Use Python 3.11 or newer. The latest development checks ran in a two-core Ubuntu Codespace. From the repository root:
+
+~~~bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
-.venv/bin/document-intelligence --version
+.venv/bin/python -m document_intelligence.demo
+~~~
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). In Codespaces, open port **8765** in the Ports panel and keep its visibility **Private**. The built-in synthetic example displays accepted JSON, withheld values, and highlighted source excerpts without Poppler, Tesseract or a running model. For PDF upload and optional local inference, follow the [demo guide](docs/demo.md).
+
+On Windows PowerShell, create the environment with the command below and use the Windows virtual environment executable for the remaining commands. PDF and OCR commands were exercised on Ubuntu and require the system tools on PATH.
+
+~~~powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
+.venv\Scripts\python.exe -m document_intelligence.demo
+~~~
+
+## Pipeline
+
+1. Extract native text with Poppler or render pages and apply English Tesseract OCR. Preserve physical, 1-based page numbers.
+2. Ask the local text model for the document name, contracting parties, agreement date, governing law, and renewal notice period. Explicit nulls represent absent evidence in the supplied context.
+3. Check types with Pydantic and verify source spans with field-specific rules. Return accepted JSON and an audit record for each field.
+4. Evaluate independent input routes on a frozen CUAD split. The multimodal benchmark uses direct image input alongside native text and OCR text with the same model.
+
+See the [architecture and design boundaries](docs/architecture.md) for the full data flow.
+
+## Held-out evaluation
+
+The CUAD split contains **408 development contracts** and **102 held-out contracts**. The paired comparison used SmolVLM-500M-Instruct, the **first page of every held-out contract**, and 501 eligible contract-level annotations. These are development-stage baseline results.
+
+| Input route | Precision | Recall | F1 | Exact field accuracy | Inference + input time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native PDF text | 16.56% | 20.83% | 18.45% | 15.97% | 1,036.3 s |
+| OCR text | 13.87% | 17.19% | 15.35% | 13.17% | 1,238.5 s |
+| Direct page image | 5.66% | 6.51% | 6.05% | 4.99% | 1,578.2 s |
+
+Native text led this benchmark. A first-page crop can omit the answer, and the same result does not establish how a larger vision model or full-document context would perform. The test report records field-level values, incomplete responses, and a conservative unverified-claim proxy. Repeated scoring of the same predictions reproduced the report byte-for-byte. [Protocol](docs/modalities.md) · [Held-out metrics](evaluation/modalities_test.json)
+
+## Reproduce and inspect
+
+~~~bash
 .venv/bin/python -m unittest discover -s tests -v
-```
+~~~
 
-On Windows with PowerShell, create the environment with `python -m venv .venv` and use `.venv\Scripts\python.exe` and `.venv\Scripts\document-intelligence.exe` for the remaining commands.
+- [CUAD data, labels and split](docs/cuad.md)
+- [Native PDF and OCR baseline](docs/pdf_ocr.md)
+- [Local Qwen extraction and development experiment](docs/llm_baseline.md)
+- [Strict field validation and source evidence](docs/evidence_validation.md)
+- [Paired multimodal benchmark and runner usage](docs/modalities.md)
+- [Decisions and trade-offs](docs/tradeoffs.md)
 
-The initial CLI verifies installation. Contract extraction and evaluation are scheduled for later stages. Keep credentials, contract datasets, and generated outputs outside Git.
+The repository keeps source code, specifications and aggregate reports. Downloaded PDFs, raw predictions, model weights and temporary outputs belong in ignored local paths. The current demo is a prototype for review, with English OCR and rule-based evidence. Accepted quotes can still miss a party or fail to resolve contradictory clauses, so the audit is an aid for inspection.
 
-## CUAD evaluation data
+## Data attribution
 
-See the [CUAD data and evaluation design](docs/cuad.md) for the five reference fields and reproducible development/test manifest.
-
-## PDF text extraction and OCR
-
-See the [PDF and OCR baseline](docs/pdf_ocr.md) for tool setup, CLI examples, and the CUAD development smoke experiment.
-
-## Local LLM extraction
-
-See the [local LLM baseline](docs/llm_baseline.md) for running Qwen on CPU and comparing prompts on CUAD development contracts.
-
-## Validation and project decisions
-
-See [validation and page evidence](docs/evidence_validation.md) and the [project trade-offs](docs/tradeoffs.md).
-
-## Paired modality benchmark
-
-See the [first-page benchmark protocol](docs/modalities.md) for the development pilot, held-out scoring rules, and reproduction commands.
+CUAD v1 was published by The Atticus Project under CC BY 4.0. This project derives a five-field reference schema, split manifest and aggregate results from the source. It cites Hendrycks et al., *CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review*, NeurIPS 2021. [Dataset](https://www.atticusprojectai.org/cuad/) · [Paper](https://arxiv.org/abs/2103.06268) · [Data license](https://creativecommons.org/licenses/by/4.0/)

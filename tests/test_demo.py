@@ -1,0 +1,40 @@
+"""Test the demo's sample and upload boundary without a model server."""
+
+import base64
+import unittest
+from unittest.mock import patch
+
+from document_intelligence.demo import example, review_upload
+from document_intelligence.pdf_extraction import ExtractedPage
+
+
+class DemoTest(unittest.TestCase):
+    def test_synthetic_example_shows_accepted_and_withheld_values(self):
+        data = example()
+        self.assertEqual(len(data["pages"]), 2)
+        self.assertEqual(data["audit"]["accepted"]["document_name"], "Services Agreement")
+        self.assertIsNone(data["audit"]["accepted"]["governing_law"])
+        self.assertEqual(data["audit"]["fields"]["governing_law"]["status"], "unsupported")
+        self.assertEqual(data["audit"]["fields"]["renewal_notice_period"]["status"], "invalid")
+
+    def test_supplied_prediction_is_audited_and_upload_is_removed(self):
+        pdf_data = b"%PDF-1.4\nexample fixture bytes"
+        payload = {"name": "sample.pdf", "pdf": base64.b64encode(pdf_data).decode(),
+                   "method": "ocr", "prediction": {"document_name": "SERVICES AGREEMENT"}}
+        paths = []
+
+        def extract(path, method, *, max_pages):
+            paths.append(path)
+            self.assertEqual(path.read_bytes(), pdf_data)
+            self.assertEqual((method, max_pages), ("ocr", 12))
+            return [ExtractedPage(1, method, "SERVICES AGREEMENT")]
+
+        with patch("document_intelligence.demo.extract_pdf", side_effect=extract):
+            result = review_upload(payload, 8081)
+        self.assertEqual(result["audit"]["fields"]["document_name"]["evidence"]["page"], 1)
+        self.assertEqual(result["origin"], "Supplied JSON")
+        self.assertFalse(paths[0].exists())
+
+    def test_invalid_upload_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Upload a PDF"):
+            review_upload({"name": "false.pdf", "pdf": "bm90IGEgUERG"}, 8081)

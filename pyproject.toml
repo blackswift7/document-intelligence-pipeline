@@ -15,3 +15,6 @@ document-intelligence = "document_intelligence.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+document_intelligence = ["web/*.html", "web/*.css", "web/*.js"]

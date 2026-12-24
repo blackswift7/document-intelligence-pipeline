@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract Review | Document Intelligence Pipeline</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Document Intelligence</span><span class="top-label">Contract review</span></div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">Contract review</h1><p>Inspect extracted fields, accepted JSON, and the page evidence behind each decision.</p></div>
+      <button id="example" class="button secondary" type="button">Load example</button>
+    </section>
+    <form id="review-form" class="panel upload">
+      <div class="form-row">
+        <label class="file-field">Contract PDF<input id="pdf" type="file" accept="application/pdf,.pdf" required></label>
+        <label>Extraction method<select id="method"><option value="native">Native PDF text</option><option value="ocr">English OCR</option></select></label>
+        <button id="submit" class="button primary" type="submit">Review PDF</button>
+      </div>
+      <details class="json-input">
+        <summary>Supply candidate JSON</summary>
+        <label class="sr-only" for="prediction">Candidate JSON object</label>
+        <textarea id="prediction" rows="4" spellcheck="false" placeholder='{"document_name": "Services Agreement"}'></textarea>
+      </details>
+      <p class="hint">Up to 8 MiB and the first 12 pages. Reviewing without supplied JSON requires the local text model.</p>
+    </form>
+    <p id="status" class="notice" role="status" aria-live="polite">Loading example…</p>
+    <section id="report" hidden aria-labelledby="contract-title">
+      <div class="report-head"><div><p id="origin" class="context"></p><h2 id="contract-title"></h2></div><p id="count" class="count"></p></div>
+      <div class="workspace">
+        <section class="panel field-panel" aria-labelledby="field-title">
+          <div class="panel-head"><h3 id="field-title">Field review</h3></div>
+          <div id="fields" class="field-list"></div>
+        </section>
+        <div class="right">
+          <section class="panel json-panel" aria-labelledby="json-title">
+            <div class="panel-head"><h3 id="json-title">Accepted JSON</h3><button id="copy" class="button quiet" type="button">Copy JSON</button></div>
+            <pre id="json" tabindex="0"></pre>
+          </section>
+          <section id="source" class="panel source-panel" aria-labelledby="source-title">
+            <div class="panel-head"><h3 id="source-title">Source text</h3><nav id="pages" class="page-nav" aria-label="Source pages"></nav></div>
+            <p id="source-caption" class="source-caption"></p>
+            <pre id="text" tabindex="0"></pre>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
