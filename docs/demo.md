@@ -32,6 +32,6 @@ You can either paste a candidate object into **Supply candidate JSON** or leave 
 }
 ~~~
 
-For inference, start the Qwen llama.cpp server from the [local model guide](llm_baseline.md) in another terminal. Keep its port private. The demo uses port 8081 by default, configurable via --model-port. It uses the guided prompt with [passages selected from the whole document](page_selection.md) and accepts only fields that pass the existing audit. No external inference API is called.
+For inference, start the Qwen llama.cpp server from the [local model guide](llm_baseline.md) in another terminal. Keep its port private. The demo uses port 8081 by default, configurable via --model-port. It uses the guided prompt with [passages selected from the whole document](page_selection.md) for four fields and [text rules](renewal_notice.md) for the renewal notice, and accepts only fields that pass the existing audit. No external inference API is called.
 
 The server binds to loopback. Uploaded PDF bytes are processed in a temporary directory, removed after extraction, and excluded from the repository. Results remain in the browser response. This prototype is a single-user workspace demo. A public deployment would require a separate security and operations design. Use trusted PDFs and the authenticated private workspace.

@@ -1,0 +1,27 @@
+{
+  "results": {
+    "check": {
+      "accuracy": 0.919598,
+      "eligible": 199,
+      "exact": 183,
+      "f1": 0.78481,
+      "fn": 13,
+      "fp": 4,
+      "precision": 0.885714,
+      "recall": 0.704545,
+      "tp": 31
+    },
+    "tune": {
+      "accuracy": 0.946341,
+      "eligible": 205,
+      "exact": 194,
+      "f1": 0.849315,
+      "fn": 8,
+      "fp": 3,
+      "precision": 0.911765,
+      "recall": 0.794872,
+      "tp": 31
+    }
+  },
+  "split": "development"
+}

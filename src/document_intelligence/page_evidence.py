@@ -6,6 +6,7 @@ from collections.abc import Iterator
 from datetime import date
 
 from document_intelligence.pdf_extraction import ExtractedPage
+from document_intelligence.renewal_notice import periods
 
 
 PARTY_INTRO = re.compile(r"\b(?:by\s+and\s+between|made\s+between|entered\s+into\s+between|between)\b", re.I)
@@ -16,7 +17,6 @@ RENEWAL_NOTICE = re.compile(
     r"\b(?:non[- ]?renewal|not (?:to )?renew|intent(?:ion)? not to renew|"
     r"terminate (?:the |a )?renewal)\b|\brenew\w*\b.{0,150}\bunless\b", re.I,
 )
-DURATIONS = re.compile(r"(?<![\w.,-])([1-9][0-9]*)\)?\s+(days?|weeks?|months?|years?)\b", re.I)
 
 
 def compact(text: str) -> str:
@@ -83,7 +83,7 @@ def page_witnesses(field: str, value, page: ExtractedPage) -> Iterator[str]:
             continue
         if not RENEWAL_NOTICE.search(sentence):
             continue
-        durations = {(int(match[1]), match[2].lower().rstrip("s") + "s")
-                     for match in DURATIONS.finditer(sentence)}
+        # Skip term lengths such as "one (1) year terms"; any other second duration is ambiguous.
+        durations = {(number, unit) for _, number, unit in periods(sentence)}
         if durations == {(value.value, value.unit)}:
             yield sentence

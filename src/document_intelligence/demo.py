@@ -10,7 +10,7 @@ from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from document_intelligence.llm_extraction import request_fields
+from document_intelligence.llm_extraction import extract_fields
 from document_intelligence.pdf_extraction import ExtractedPage, ExtractionError, extract_pdf
 from document_intelligence.validate_extraction import audit_prediction
 
@@ -76,18 +76,15 @@ def review_upload(payload: object, model_port: int) -> dict:
     origin = "Supplied JSON"
     if prediction is None:
         try:
-            output = request_fields(pages, "guided_fields", port=model_port)
+            output = extract_fields(pages, port=model_port)
         except ConnectionRefusedError as error:
             raise ConnectionError("Start the local text model or supply candidate JSON.") from error
         if output["finish_reason"] != "stop":
             raise ValueError("The model did not finish its response. Retry or supply candidate JSON.")
-        try:
-            prediction = json.loads(output["raw"], parse_constant=reject_constant)
-        except (ValueError, TypeError) as error:
-            raise ValueError("The model did not return JSON. Retry or supply candidate JSON.") from error
-        if not isinstance(prediction, dict):
-            raise ValueError("The model did not return a JSON object.")
-        origin = "Local text model"
+        if "fields" not in output:
+            raise ValueError("The model did not return the five fields. Retry or supply candidate JSON.")
+        prediction = output["fields"]
+        origin = "Local text model and notice rules"
     return review(name, pages, prediction, origin)
 
 

@@ -25,7 +25,7 @@ python -m venv .venv
 ## Pipeline
 
 1. Extract native text with Poppler or render pages and apply English Tesseract OCR. Preserve physical, 1-based page numbers.
-2. Ask the local text model for the document name, contracting parties, agreement date, governing law, and renewal notice period. Explicit nulls represent absent evidence in the supplied context.
+2. Ask the local text model for the document name, contracting parties, agreement date and governing law, and find the renewal notice period with text rules. Explicit nulls represent absent evidence in the supplied context.
 3. Check types with Pydantic and verify source spans with field-specific rules. Return accepted JSON and an audit record for each field.
 4. Evaluate independent input routes on a frozen CUAD split. The multimodal benchmark uses direct image input alongside native text and OCR text with the same model.
 
@@ -55,6 +55,7 @@ Native text led this benchmark. A first-page crop can omit the answer, and the s
 - [Strict field validation and source evidence](docs/evidence_validation.md)
 - [Paired multimodal benchmark and runner usage](docs/modalities.md)
 - [Whole-document passage selection and normalized scoring](docs/page_selection.md)
+- [Renewal-notice rules and constrained model output](docs/renewal_notice.md)
 - [Decisions and trade-offs](docs/tradeoffs.md)
 
 The repository keeps source code, specifications and aggregate reports. Downloaded PDFs, raw predictions, model weights and temporary outputs belong in ignored local paths. The current demo is a prototype for review, with English OCR and rule-based evidence. Accepted quotes can still miss a party or fail to resolve contradictory clauses, so the audit is an aid for inspection.

@@ -1,0 +1,675 @@
+{
+  "combined_sources_sha256": "5afccec2e2f2e87232e10420a4ca7e3e55c3c59ce27910427e8a92cbd03b6434",
+  "context_characters": 6000,
+  "contract_ids": [
+    "dominiadvisortrust02182005ex99h2sponsorshipagreement",
+    "cardlyticsinc20180112s1ex101611002987ex1016maintenanceagreement4",
+    "violinmemoryinc12122012ex1014sponsorshipagreement",
+    "bellicumpharmaceuticalsinc05072019ex101supplyagreement",
+    "sparklingspringwaterholdingsltd07032002ex1013softwarelicenseandmaintenanceagreement",
+    "entertainmentgamingasiainc02152005ex105distributoragreement",
+    "buffalowildwingsinc06051998ex103franchiseagreement",
+    "magentatherapeuticsincmasterdevelopmentandmanufacturingagreement",
+    "bluehillsbancorpinc05202014ex11agencyagreement",
+    "macrogenicsinc08022013ex10collaborationagreement",
+    "oldapiwinddownltd01082016ex13agencyagreement2",
+    "scansourceinc2019082210kex103811793958ex1038distributoragreement2",
+    "premierbiomedicalinc05142020ex102intellectualpropertyagreement",
+    "kubientinc07022020ex1014masterservicesagreementpart2",
+    "sightlifesurgicalincstrategicsalesmarketingagreement",
+    "southernstarenergyinc20051202sb2aex9801890ex9affiliateagreement",
+    "hubeiminkangpharmaceuticalltd09192006ex101outsourcingagreement",
+    "adurobiotechinc06022020ex107consultingagreement",
+    "bontonstoresinc04202018ex993agencyagreement",
+    "logansroadhouseinc03271998ex1017sponsorshipagreement",
+    "whitesmokeinc11082011ex1026promotionanddistributionagreement",
+    "idreamskytechnologyltd07032014ex1039cooperationagreementonmobilegamebusiness",
+    "alamogordofinancialcorp12161999ex1agencyagreement",
+    "fusionpharmaceuticalsinc06052020ex1017supplyagreementfusion",
+    "energyxxiltd05082015ex1013transportationagreement",
+    "arraybiopharmainclicensedevelopmentandcommercializationagreement",
+    "bncmortgageinc05171999ex104licensingandwebsitehostingagreement",
+    "leclanchesajointdevelopmentandmarketingagreement",
+    "xencorinc10252013ex1024collaborationagreement3",
+    "playboyenterprisesinc2009022010qaex1024091580ex102contentlicenseagreementmarketingagreementsalespurchaseagreement2",
+    "iovancebiotherapeuticsinc08032017ex101strategicallianceagreement",
+    "exactsciencescorp201808228kex10111331629ex101promotionagreement",
+    "blackrockmuniholdingsinvestmentqualityfund04072020ex9901jointfilingagreement",
+    "fidelitynationalinformationservicesinc08052009ex103intellectualpropertyagreement",
+    "conformisinc2019110110qex10611861402ex106developmentagreement",
+    "federatedgovernmentincomesecuritiesinc04282020ex99servagreeservicesagreement",
+    "sfgfinancialcorp05122009ex101softwarelicenseandmaintenanceagreement",
+    "bioceptinc08192013ex10collaborationagreement",
+    "kiromicbiopharmainc05112020ex1023consultingagreement",
+    "alliedesportsentertainmentinc201908158kex103411788308ex1034sponsorshipagreement"
+  ],
+  "contracts": 40,
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+  "normalized_f1_gain_95_interval": {
+    "combined_vs_guided_fields": [
+      -0.0259,
+      0.0148
+    ],
+    "combined_vs_guided_prompt": [
+      0.0605,
+      0.1826
+    ],
+    "combined_vs_guided_ranked": [
+      0.0039,
+      0.1027
+    ]
+  },
+  "page_selection_sha256": "93816d069c3313490b83dff77cd44607420e8ced8692fe933ba8ed60585c2b46",
+  "results": {
+    "combined": {
+      "exact_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.742857,
+            "eligible": 35,
+            "exact": 26,
+            "f1": 0.825397,
+            "fn": 2,
+            "fp": 9,
+            "precision": 0.742857,
+            "recall": 0.928571,
+            "tp": 26
+          },
+          "document_name": {
+            "accuracy": 0.7,
+            "eligible": 40,
+            "exact": 28,
+            "f1": 0.7,
+            "fn": 12,
+            "fp": 12,
+            "precision": 0.7,
+            "recall": 0.7,
+            "tp": 28
+          },
+          "governing_law": {
+            "accuracy": 0.375,
+            "eligible": 40,
+            "exact": 15,
+            "f1": 0.394366,
+            "fn": 18,
+            "fp": 25,
+            "precision": 0.358974,
+            "recall": 0.4375,
+            "tp": 14
+          },
+          "parties": {
+            "accuracy": 0.175,
+            "eligible": 40,
+            "exact": 7,
+            "f1": 0.175,
+            "fn": 33,
+            "fp": 33,
+            "precision": 0.175,
+            "recall": 0.175,
+            "tp": 7
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.95,
+            "eligible": 40,
+            "exact": 38,
+            "f1": 0.666667,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 2
+          }
+        },
+        "micro": {
+          "accuracy": 0.584615,
+          "eligible": 195,
+          "exact": 114,
+          "f1": 0.513333,
+          "fn": 67,
+          "fp": 79,
+          "precision": 0.49359,
+          "recall": 0.534722,
+          "tp": 77
+        }
+      },
+      "inference_seconds": 599.8,
+      "malformed_responses": 0,
+      "normalized_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.742857,
+            "eligible": 35,
+            "exact": 26,
+            "f1": 0.825397,
+            "fn": 2,
+            "fp": 9,
+            "precision": 0.742857,
+            "recall": 0.928571,
+            "tp": 26
+          },
+          "document_name": {
+            "accuracy": 0.725,
+            "eligible": 40,
+            "exact": 29,
+            "f1": 0.725,
+            "fn": 11,
+            "fp": 11,
+            "precision": 0.725,
+            "recall": 0.725,
+            "tp": 29
+          },
+          "governing_law": {
+            "accuracy": 0.65,
+            "eligible": 40,
+            "exact": 26,
+            "f1": 0.704225,
+            "fn": 7,
+            "fp": 14,
+            "precision": 0.641026,
+            "recall": 0.78125,
+            "tp": 25
+          },
+          "parties": {
+            "accuracy": 0.625,
+            "eligible": 40,
+            "exact": 25,
+            "f1": 0.625,
+            "fn": 15,
+            "fp": 15,
+            "precision": 0.625,
+            "recall": 0.625,
+            "tp": 25
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.95,
+            "eligible": 40,
+            "exact": 38,
+            "f1": 0.666667,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 2
+          }
+        },
+        "micro": {
+          "accuracy": 0.738462,
+          "eligible": 195,
+          "exact": 144,
+          "f1": 0.713333,
+          "fn": 37,
+          "fp": 49,
+          "precision": 0.685897,
+          "recall": 0.743056,
+          "tp": 107
+        }
+      },
+      "party_names": {
+        "f1": 0.804469,
+        "fn": 19,
+        "fp": 16,
+        "precision": 0.818182,
+        "recall": 0.791209,
+        "tp": 72
+      }
+    },
+    "guided_fields": {
+      "exact_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.742857,
+            "eligible": 35,
+            "exact": 26,
+            "f1": 0.852459,
+            "fn": 2,
+            "fp": 7,
+            "precision": 0.787879,
+            "recall": 0.928571,
+            "tp": 26
+          },
+          "document_name": {
+            "accuracy": 0.675,
+            "eligible": 40,
+            "exact": 27,
+            "f1": 0.701299,
+            "fn": 13,
+            "fp": 10,
+            "precision": 0.72973,
+            "recall": 0.675,
+            "tp": 27
+          },
+          "governing_law": {
+            "accuracy": 0.35,
+            "eligible": 40,
+            "exact": 14,
+            "f1": 0.382353,
+            "fn": 19,
+            "fp": 23,
+            "precision": 0.361111,
+            "recall": 0.40625,
+            "tp": 13
+          },
+          "parties": {
+            "accuracy": 0.175,
+            "eligible": 40,
+            "exact": 7,
+            "f1": 0.181818,
+            "fn": 33,
+            "fp": 30,
+            "precision": 0.189189,
+            "recall": 0.175,
+            "tp": 7
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.825,
+            "eligible": 40,
+            "exact": 33,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          }
+        },
+        "micro": {
+          "accuracy": 0.548718,
+          "eligible": 195,
+          "exact": 107,
+          "f1": 0.508711,
+          "fn": 71,
+          "fp": 70,
+          "precision": 0.51049,
+          "recall": 0.506944,
+          "tp": 73
+        }
+      },
+      "inference_seconds": 536.0,
+      "malformed_responses": 3,
+      "normalized_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.742857,
+            "eligible": 35,
+            "exact": 26,
+            "f1": 0.852459,
+            "fn": 2,
+            "fp": 7,
+            "precision": 0.787879,
+            "recall": 0.928571,
+            "tp": 26
+          },
+          "document_name": {
+            "accuracy": 0.7,
+            "eligible": 40,
+            "exact": 28,
+            "f1": 0.727273,
+            "fn": 12,
+            "fp": 9,
+            "precision": 0.756757,
+            "recall": 0.7,
+            "tp": 28
+          },
+          "governing_law": {
+            "accuracy": 0.65,
+            "eligible": 40,
+            "exact": 26,
+            "f1": 0.735294,
+            "fn": 7,
+            "fp": 11,
+            "precision": 0.694444,
+            "recall": 0.78125,
+            "tp": 25
+          },
+          "parties": {
+            "accuracy": 0.6,
+            "eligible": 40,
+            "exact": 24,
+            "f1": 0.623377,
+            "fn": 16,
+            "fp": 13,
+            "precision": 0.648649,
+            "recall": 0.6,
+            "tp": 24
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.825,
+            "eligible": 40,
+            "exact": 33,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          }
+        },
+        "micro": {
+          "accuracy": 0.702564,
+          "eligible": 195,
+          "exact": 137,
+          "f1": 0.71777,
+          "fn": 41,
+          "fp": 40,
+          "precision": 0.72028,
+          "recall": 0.715278,
+          "tp": 103
+        }
+      },
+      "party_names": {
+        "f1": 0.783626,
+        "fn": 24,
+        "fp": 13,
+        "precision": 0.8375,
+        "recall": 0.736264,
+        "tp": 67
+      }
+    },
+    "guided_prompt": {
+      "exact_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.657143,
+            "eligible": 35,
+            "exact": 23,
+            "f1": 0.730159,
+            "fn": 5,
+            "fp": 12,
+            "precision": 0.657143,
+            "recall": 0.821429,
+            "tp": 23
+          },
+          "document_name": {
+            "accuracy": 0.775,
+            "eligible": 40,
+            "exact": 31,
+            "f1": 0.775,
+            "fn": 9,
+            "fp": 9,
+            "precision": 0.775,
+            "recall": 0.775,
+            "tp": 31
+          },
+          "governing_law": {
+            "accuracy": 0.2,
+            "eligible": 40,
+            "exact": 8,
+            "f1": 0.202899,
+            "fn": 25,
+            "fp": 30,
+            "precision": 0.189189,
+            "recall": 0.21875,
+            "tp": 7
+          },
+          "parties": {
+            "accuracy": 0.175,
+            "eligible": 40,
+            "exact": 7,
+            "f1": 0.175,
+            "fn": 33,
+            "fp": 33,
+            "precision": 0.175,
+            "recall": 0.175,
+            "tp": 7
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.9,
+            "eligible": 40,
+            "exact": 36,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          }
+        },
+        "micro": {
+          "accuracy": 0.538462,
+          "eligible": 195,
+          "exact": 105,
+          "f1": 0.459459,
+          "fn": 76,
+          "fp": 84,
+          "precision": 0.447368,
+          "recall": 0.472222,
+          "tp": 68
+        }
+      },
+      "inference_seconds": 643.3,
+      "malformed_responses": 0,
+      "normalized_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.657143,
+            "eligible": 35,
+            "exact": 23,
+            "f1": 0.730159,
+            "fn": 5,
+            "fp": 12,
+            "precision": 0.657143,
+            "recall": 0.821429,
+            "tp": 23
+          },
+          "document_name": {
+            "accuracy": 0.8,
+            "eligible": 40,
+            "exact": 32,
+            "f1": 0.8,
+            "fn": 8,
+            "fp": 8,
+            "precision": 0.8,
+            "recall": 0.8,
+            "tp": 32
+          },
+          "governing_law": {
+            "accuracy": 0.225,
+            "eligible": 40,
+            "exact": 9,
+            "f1": 0.231884,
+            "fn": 24,
+            "fp": 29,
+            "precision": 0.216216,
+            "recall": 0.25,
+            "tp": 8
+          },
+          "parties": {
+            "accuracy": 0.6,
+            "eligible": 40,
+            "exact": 24,
+            "f1": 0.6,
+            "fn": 16,
+            "fp": 16,
+            "precision": 0.6,
+            "recall": 0.6,
+            "tp": 24
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.9,
+            "eligible": 40,
+            "exact": 36,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          }
+        },
+        "micro": {
+          "accuracy": 0.635897,
+          "eligible": 195,
+          "exact": 124,
+          "f1": 0.587838,
+          "fn": 57,
+          "fp": 65,
+          "precision": 0.572368,
+          "recall": 0.604167,
+          "tp": 87
+        }
+      },
+      "party_names": {
+        "f1": 0.737968,
+        "fn": 22,
+        "fp": 27,
+        "precision": 0.71875,
+        "recall": 0.758242,
+        "tp": 69
+      }
+    },
+    "guided_ranked": {
+      "exact_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.628571,
+            "eligible": 35,
+            "exact": 22,
+            "f1": 0.721311,
+            "fn": 6,
+            "fp": 11,
+            "precision": 0.666667,
+            "recall": 0.785714,
+            "tp": 22
+          },
+          "document_name": {
+            "accuracy": 0.675,
+            "eligible": 40,
+            "exact": 27,
+            "f1": 0.701299,
+            "fn": 13,
+            "fp": 10,
+            "precision": 0.72973,
+            "recall": 0.675,
+            "tp": 27
+          },
+          "governing_law": {
+            "accuracy": 0.35,
+            "eligible": 40,
+            "exact": 14,
+            "f1": 0.405797,
+            "fn": 18,
+            "fp": 23,
+            "precision": 0.378378,
+            "recall": 0.4375,
+            "tp": 14
+          },
+          "parties": {
+            "accuracy": 0.175,
+            "eligible": 40,
+            "exact": 7,
+            "f1": 0.181818,
+            "fn": 33,
+            "fp": 30,
+            "precision": 0.189189,
+            "recall": 0.175,
+            "tp": 7
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.8,
+            "eligible": 40,
+            "exact": 32,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          }
+        },
+        "micro": {
+          "accuracy": 0.523077,
+          "eligible": 195,
+          "exact": 102,
+          "f1": 0.482759,
+          "fn": 74,
+          "fp": 76,
+          "precision": 0.479452,
+          "recall": 0.486111,
+          "tp": 70
+        }
+      },
+      "inference_seconds": 610.5,
+      "malformed_responses": 3,
+      "normalized_rule": {
+        "fields": {
+          "agreement_date": {
+            "accuracy": 0.628571,
+            "eligible": 35,
+            "exact": 22,
+            "f1": 0.721311,
+            "fn": 6,
+            "fp": 11,
+            "precision": 0.666667,
+            "recall": 0.785714,
+            "tp": 22
+          },
+          "document_name": {
+            "accuracy": 0.7,
+            "eligible": 40,
+            "exact": 28,
+            "f1": 0.727273,
+            "fn": 12,
+            "fp": 9,
+            "precision": 0.756757,
+            "recall": 0.7,
+            "tp": 28
+          },
+          "governing_law": {
+            "accuracy": 0.55,
+            "eligible": 40,
+            "exact": 22,
+            "f1": 0.637681,
+            "fn": 10,
+            "fp": 15,
+            "precision": 0.594595,
+            "recall": 0.6875,
+            "tp": 22
+          },
+          "parties": {
+            "accuracy": 0.6,
+            "eligible": 40,
+            "exact": 24,
+            "f1": 0.623377,
+            "fn": 16,
+            "fp": 13,
+            "precision": 0.648649,
+            "recall": 0.6,
+            "tp": 24
+          },
+          "renewal_notice_period": {
+            "accuracy": 0.8,
+            "eligible": 40,
+            "exact": 32,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          }
+        },
+        "micro": {
+          "accuracy": 0.65641,
+          "eligible": 195,
+          "exact": 128,
+          "f1": 0.662069,
+          "fn": 48,
+          "fp": 50,
+          "precision": 0.657534,
+          "recall": 0.666667,
+          "tp": 96
+        }
+      },
+      "party_names": {
+        "f1": 0.795322,
+        "fn": 23,
+        "fp": 12,
+        "precision": 0.85,
+        "recall": 0.747253,
+        "tp": 68
+      }
+    }
+  },
+  "split": "development",
+  "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+}

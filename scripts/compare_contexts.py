@@ -1,7 +1,8 @@
 """Compare context strategies with the local text model on development contracts.
 
-Predictions are checkpointed per contract, so an interrupted run resumes. Each run is
-scored twice: with the earlier exact rule and with the normalized rule in scoring.py.
+Predictions are checkpointed per contract, so an interrupted run resumes and an added
+variant reuses the earlier ones. Each run is scored twice:
+with the earlier exact rule and with the normalized rule in scoring.py.
 """
 
 import argparse
@@ -15,7 +16,7 @@ from time import perf_counter
 from pydantic import ValidationError
 
 from document_intelligence.cuad_fields import FIELDS
-from document_intelligence.llm_extraction import CONTEXT_CHARS, request_fields
+from document_intelligence.llm_extraction import CONTEXT_CHARS, extract_fields, request_fields
 from document_intelligence.pdf_extraction import extract_pdf
 from document_intelligence.prepare_cuad import write_json
 from document_intelligence.scoring import field_counts, is_scorable, party_overlap, ratios
@@ -24,7 +25,8 @@ from benchmark_modalities import source_pdf
 from measure_page_selection import half
 from smoke_llm import digest, value_key
 
-VARIANTS = ("guided_prompt", "guided_ranked", "guided_fields")
+VARIANTS = ("guided_prompt", "guided_ranked", "guided_fields", "combined")
+COMBINED_SOURCES = ("llm_extraction.py", "renewal_notice.py", "page_selection.py")
 ROOT = Path("artifacts/contexts")
 
 
@@ -49,6 +51,23 @@ def exact_counts(field: str, value, answered: bool, reference: dict) -> dict:
     exact = int(valid and value_key(field, value) == value_key(field, reference["value"]))
     hit = exact * int(present)
     return {"eligible": 1, "exact": exact, "tp": hit, "fp": int(value is not None) - hit, "fn": int(present) - hit}
+
+
+def predict(path: Path, contract: dict, variants: list[str], combined_version: str, port: int) -> dict:
+    """Run only the variants missing from the checkpoint, or a combined run from older code."""
+    row = json.loads(path.read_text()) if path.exists() else {"id": contract["id"], "variants": {}}
+    missing = [name for name in variants if name not in row["variants"] or (
+        name == "combined" and row["variants"][name].get("version") != combined_version)]
+    if missing:
+        pages = extract_pdf(source_pdf(contract), "native")
+        for name in missing:
+            start = perf_counter()
+            result = extract_fields(pages, port) if name == "combined" else request_fields(pages, name, port)
+            row["variants"][name] = {**result, "seconds": round(perf_counter() - start, 3)}
+            if name == "combined":
+                row["variants"][name]["version"] = combined_version
+        write_json(path, row)
+    return row
 
 
 def tally(rows: list[dict], references: dict, variant: str) -> dict:
@@ -101,36 +120,33 @@ def main() -> None:
     parser.add_argument("--contracts", type=int, default=40)
     parser.add_argument("--model", required=True, help="Model name to record in the report")
     parser.add_argument("--weights", type=Path, default=Path("artifacts/llm/model.gguf"))
+    parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS),
+                        help="The last one is compared with each of the others")
     parser.add_argument("--port", type=int, default=8081)
     parser.add_argument("--report", type=Path, default=ROOT / "report.json")
     args = parser.parse_args()
     weights = digest(args.weights)
     selector = digest(Path("src/document_intelligence/page_selection.py"))
+    package = Path("src/document_intelligence")
+    combined_version = hashlib.sha256(b"".join((package / name).read_bytes() for name in COMBINED_SOURCES)).hexdigest()
     folder = ROOT / f"{weights[:12]}-{selector[:12]}"
     rows = []
     selected = sample(args.contracts)
     for number, contract in enumerate(selected, 1):
-        checkpoint = folder / f"{contract['id']}.json"
-        if not checkpoint.exists():
-            pages = extract_pdf(source_pdf(contract), "native")
-            outcomes = {}
-            for variant in VARIANTS:
-                start = perf_counter()
-                outcomes[variant] = {**request_fields(pages, variant, args.port)}
-                outcomes[variant]["seconds"] = round(perf_counter() - start, 3)
-            write_json(checkpoint, {"id": contract["id"], "pdf_pages": len(pages), "variants": outcomes})
-        rows.append(json.loads(checkpoint.read_text()))
-        print(f"{number}/{len(selected)}", *(f"{name}={rows[-1]['variants'][name]['seconds']}s" for name in VARIANTS),
+        rows.append(predict(folder / f"{contract['id']}.json", contract, args.variants, combined_version, args.port))
+        print(f"{number}/{len(selected)}", *(f"{name}={rows[-1]['variants'][name]['seconds']}s" for name in args.variants),
               flush=True)
     references = {row["id"]: row["fields"]
                   for row in json.loads(Path("data/cuad/development_references.json").read_text())}
-    results = {variant: tally(rows, references, variant) for variant in VARIANTS}
+    results = {variant: tally(rows, references, variant) for variant in args.variants}
     report = {"split": "development", "contracts": len(rows), "contract_ids": [row["id"] for row in rows],
               "model": args.model, "weights_sha256": weights, "page_selection_sha256": selector,
               "context_characters": CONTEXT_CHARS, "results": results,
               "normalized_f1_gain_95_interval": {
-                  "guided_fields_vs_guided_prompt": interval(rows, references, "guided_prompt", "guided_fields"),
-                  "guided_fields_vs_guided_ranked": interval(rows, references, "guided_ranked", "guided_fields")}}
+                  f"{args.variants[-1]}_vs_{name}": interval(rows, references, name, args.variants[-1])
+                  for name in args.variants[:-1]}}
+    if "combined" in args.variants:
+        report["combined_sources_sha256"] = combined_version
     write_json(args.report, report)
     for name, result in results.items():
         print(name, "exact F1", result["exact_rule"]["micro"]["f1"], "normalized F1",

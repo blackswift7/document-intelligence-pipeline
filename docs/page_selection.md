@@ -37,7 +37,7 @@ The 95% bootstrap interval for the normalized F1 gain over the first 6,000 chara
 
 ## Limits
 
-- Renewal notice stays at zero: all four labeled periods in the sample were missed. The label appears in few contracts, so this sample says little about that field.
+- Renewal notice stays at zero: all four labeled periods in the sample were missed. [Text rules](renewal_notice.md) now handle this field. The label appears in few contracts, so this sample says little about that field.
 - Title F1 fell from 80.0% to 72.7%, including the three malformed responses.
 - Forty contracts are a small sample, and these numbers must not be compared directly with the Stage 6 held-out table, which used another model, input and scoring rule.
 - Some CUAD labels contain typing errors, which count against correct answers.
@@ -48,5 +48,5 @@ Prepare CUAD and start the Qwen server as described in the [local model guide](l
 
 ~~~bash
 .venv/bin/python scripts/measure_page_selection.py
-.venv/bin/python scripts/compare_contexts.py --contracts 40 --model "Qwen2.5-1.5B-Instruct Q4_K_M"
+.venv/bin/python scripts/compare_contexts.py --contracts 40 --model "Qwen2.5-1.5B-Instruct Q4_K_M" --variants guided_prompt guided_ranked guided_fields
 ~~~

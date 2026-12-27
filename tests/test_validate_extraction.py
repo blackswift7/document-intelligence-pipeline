@@ -61,5 +61,9 @@ class EvidenceAuditTest(unittest.TestCase):
         for clause in ("Either party may terminate with 60 days notice. This agreement renews yearly.",
                        "The term renews unless notice is provided 60 days or 90 days before expiry."):
             page = ExtractedPage(1, "native", clause)
+            for value in (60, 90):
+                period = {"value": value, "unit": "days"}
+                field = audit_prediction({"renewal_notice_period": period}, [page]).fields["renewal_notice_period"]
+                self.assertEqual(field.status, "unsupported")
             field = audit_prediction(self.prediction, [page]).fields["renewal_notice_period"]
             self.assertEqual(field.status, "unsupported")

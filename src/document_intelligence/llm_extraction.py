@@ -10,6 +10,7 @@ from pathlib import Path
 from document_intelligence.cuad_fields import FIELDS
 from document_intelligence.page_selection import select_context
 from document_intelligence.pdf_extraction import ExtractedPage, extract_pdf
+from document_intelligence.renewal_notice import find_notice
 
 CONTEXT_CHARS = 6000
 CHUNK_CHARS = 950
@@ -20,11 +21,29 @@ CUES = (
     re.compile(r"renew(?:al|ed|s)?.{0,80}(?:notice|days|months|years)", re.I),
     re.compile(r"made (?:as of|and entered)|entered into|by and between", re.I),
 )
+STRUCTURED_MAX_TOKENS = 400
 VARIANTS = {
     "baseline": (False, "opening"),
     "guided_prompt": (True, "opening"),
     "guided_ranked": (True, "ranked"),
     "guided_fields": (True, "fields"),
+    "guided_structured": (True, "fields"),
+}
+# Constrained decoding stops wrong shapes and endless repetition of a party name.
+TEXT = {"type": "string", "maxLength": 300}
+OUTPUT_SCHEMA = {
+    "type": "object", "properties": {
+        name: {"anyOf": [{"type": "null"}, shape]} for name, shape in {
+            "document_name": TEXT,
+            "parties": {"type": "array", "items": TEXT, "minItems": 1, "maxItems": 12},
+            "agreement_date": TEXT, "governing_law": TEXT,
+            "renewal_notice_period": {
+                "type": "object", "properties": {
+                    "value": {"type": "integer"}, "unit": {"enum": ["days", "weeks", "months", "years"]}},
+                "required": ["value", "unit"], "additionalProperties": False,
+            },
+        }.items()
+    }, "required": list(FIELDS), "additionalProperties": False,
 }
 
 SYSTEM_PROMPT = (
@@ -103,6 +122,17 @@ def parse_fields(content: str) -> dict:
     return fields
 
 
+def drop_repeats(names: list[str]) -> list[str]:
+    """Keep the first spelling of each party when the model repeats itself."""
+    seen, kept = set(), []
+    for name in names:
+        key = " ".join(name.casefold().split())
+        if key not in seen:
+            seen.add(key)
+            kept.append(name)
+    return kept
+
+
 def request_fields(pages: Sequence[ExtractedPage], variant: str, port: int = 8081) -> dict:
     guided, strategy = VARIANTS[variant]
     context = context_for(pages, strategy)
@@ -115,6 +145,11 @@ def request_fields(pages: Sequence[ExtractedPage], variant: str, port: int = 808
         "temperature": 0, "seed": 42, "max_tokens": 240, "stream": False,
         "response_format": {"type": "json_object"},
     }
+    structured = variant == "guided_structured"
+    if structured:
+        request["max_tokens"] = STRUCTURED_MAX_TOKENS
+        request["response_format"] = {
+            "type": "json_schema", "json_schema": {"name": "contract", "schema": OUTPUT_SCHEMA}}
     connection = HTTPConnection("127.0.0.1", port, timeout=120)
     try:
         connection.request("POST", "/v1/chat/completions", json.dumps(request), {"Content-Type": "application/json"})
@@ -134,9 +169,26 @@ def request_fields(pages: Sequence[ExtractedPage], variant: str, port: int = 808
     try:
         if choice["finish_reason"] != "stop":
             raise ValueError(f"Generation ended with {choice['finish_reason']}")
-        result["fields"] = parse_fields(content)
+        fields = parse_fields(content)
+        if structured:
+            fields["parties"] = drop_repeats(fields["parties"]) if fields["parties"] else fields["parties"]
+        result["fields"] = fields
     except (ValueError, TypeError) as error:
         result["format_error"] = str(error)
+    return result
+
+
+def extract_fields(pages: Sequence[ExtractedPage], port: int = 8081) -> dict:
+    """Extract four fields with the model and the renewal notice with text rules.
+
+    The rules replace the model's notice answer even when they find nothing, because the
+    small model missed every labeled notice in the development comparison.
+    """
+    result = request_fields(pages, "guided_structured", port)
+    if "fields" in result:
+        clause = find_notice(pages)
+        notice = {"value": clause.value, "unit": clause.unit} if clause else None
+        result["fields"] = {**result["fields"], "renewal_notice_period": notice}
     return result
 
 
@@ -144,10 +196,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--method", choices=("native", "ocr"), default="native")
-    parser.add_argument("--variant", choices=VARIANTS, default="baseline")
+    parser.add_argument("--variant", choices=(*VARIANTS, "combined"), default="combined")
     parser.add_argument("--port", type=int, default=8081)
     args = parser.parse_args()
-    result = request_fields(extract_pdf(args.pdf, args.method), args.variant, args.port)
+    pages = extract_pdf(args.pdf, args.method)
+    if args.variant == "combined":
+        result = extract_fields(pages, args.port)
+    else:
+        result = request_fields(pages, args.variant, args.port)
     if "format_error" in result:
         parser.exit(1, f"Invalid model output: {result['format_error']}\n")
     print(json.dumps(result["fields"], indent=2))
