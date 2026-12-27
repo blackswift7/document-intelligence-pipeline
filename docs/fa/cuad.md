@@ -4,11 +4,11 @@
 
 # داده‌ی CUAD v1 و طراحی ارزیابی
 
-CUAD v1 را The Atticus Project با مجوز CC BY 4.0 منتشر کرده است. هنگام اشتراک فهرست ساخته‌شده، به مجموعه‌داده‌ی اصلی ارجاع بدهید و تغییرها را مشخص کنید. این پروژه برچسب‌های انتخاب‌شده را نرمال می‌کند و نقش توسعه یا آزمون را از تقسیم‌بندی رسمی می‌گیرد.
+‏CUAD v1 را The Atticus Project با مجوز CC BY 4.0 منتشر کرده است. هنگام اشتراک فهرست ساخته‌شده، به مجموعه‌داده‌ی اصلی ارجاع بدهید و تغییرها را مشخص کنید. این پروژه برچسب‌های انتخاب‌شده را نرمال می‌کند و نقش توسعه یا آزمون را از تقسیم‌بندی رسمی می‌گیرد.
 
 - [مجموعه‌داده‌ی رسمی و شیوه‌ی ارجاع](https://www.atticusprojectai.org/cuad/)
-- [Hendrycks et al., CUAD, NeurIPS 2021](https://arxiv.org/abs/2103.06268)
-- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- ‏[Hendrycks et al., CUAD, NeurIPS 2021](https://arxiv.org/abs/2103.06268)
+- ‏[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## ساخت دوباره‌ی فهرست
 
