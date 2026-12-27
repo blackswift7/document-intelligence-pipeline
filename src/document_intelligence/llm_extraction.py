@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import sys
 from collections.abc import Sequence
 from http.client import HTTPConnection
 from pathlib import Path
@@ -11,6 +12,7 @@ from document_intelligence.cuad_fields import FIELDS
 from document_intelligence.page_selection import select_context
 from document_intelligence.pdf_extraction import ExtractedPage, extract_pdf
 from document_intelligence.renewal_notice import find_notice
+from document_intelligence.support import withhold_unsupported
 
 CONTEXT_CHARS = 6000
 CHUNK_CHARS = 950
@@ -182,13 +184,15 @@ def extract_fields(pages: Sequence[ExtractedPage], port: int = 8081) -> dict:
     """Extract four fields with the model and the renewal notice with text rules.
 
     The rules replace the model's notice answer even when they find nothing, because the
-    small model missed every labeled notice in the development comparison.
+    small model missed every labeled notice in the development comparison. Answers that the
+    contract's wording does not support are left empty and listed under "withheld".
     """
     result = request_fields(pages, "guided_structured", port)
     if "fields" in result:
         clause = find_notice(pages)
         notice = {"value": clause.value, "unit": clause.unit} if clause else None
-        result["fields"] = {**result["fields"], "renewal_notice_period": notice}
+        answered = {**result["fields"], "renewal_notice_period": notice}
+        result["fields"], result["withheld"] = withhold_unsupported(answered, pages)
     return result
 
 
@@ -207,6 +211,8 @@ def main() -> None:
     if "format_error" in result:
         parser.exit(1, f"Invalid model output: {result['format_error']}\n")
     print(json.dumps(result["fields"], indent=2))
+    if result.get("withheld"):
+        print("Withheld, not supported by the text:", json.dumps(result["withheld"]), file=sys.stderr)
 
 
 if __name__ == "__main__":

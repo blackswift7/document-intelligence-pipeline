@@ -32,6 +32,8 @@ Qwen2.5-1.5B-Instruct Q4_K_M on the same 40 check-half PDFs as the [context comp
 | Per-field selection | 71.8% | 72.0% | 71.5% | 70.3% | 0 of 4 | 3/40 |
 | Combined | 71.3% | 68.6% | 74.3% | 73.8% | 2 of 4 | 0/40 |
 
+This run predates the [support check](results.md), which the combined method now includes, so rerunning gives the newer figures.
+
 Overall F1 did not improve: the 95% bootstrap interval for the change is -2.6 to +1.5 points. On the 37 contracts that already had a valid answer, the only scored change was two more correct notices. The three formerly malformed contracts now get answers, but most are wrong, and a wrong answer costs more than none under this scoring. Examples are "United States" or "Master Services Agreement" as governing law where the label is empty.
 
 ## Limits

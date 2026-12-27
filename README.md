@@ -26,10 +26,17 @@ python -m venv .venv
 
 1. Extract native text with Poppler or render pages and apply English Tesseract OCR. Preserve physical, 1-based page numbers.
 2. Ask the local text model for the document name, contracting parties, agreement date and governing law, and find the renewal notice period with text rules. Explicit nulls represent absent evidence in the supplied context.
-3. Check types with Pydantic and verify source spans with field-specific rules. Return accepted JSON and an audit record for each field.
-4. Evaluate independent input routes on a frozen CUAD split. The multimodal benchmark uses direct image input alongside native text and OCR text with the same model.
+3. Leave a field empty when the contract's wording does not support the model's answer.
+4. Check types with Pydantic and verify source spans with field-specific rules. Return accepted JSON and an audit record for each field.
+5. Evaluate independent input routes on a frozen CUAD split. The multimodal benchmark uses direct image input alongside native text and OCR text with the same model.
 
 See the [architecture and design boundaries](docs/architecture.md) for the full data flow.
+
+## Current development results
+
+F1 on the same 40 development contracts rose from **58.8%** to **74.1%** (precision 74.6%, recall 73.6%) with a local 1.5B model and normalized scoring. The closest published study reports 0.66-0.77 for basic and 0.80-0.84 for improved methods with larger models, on a similar but not identical task. This pipeline has not been run on the held-out contracts; the table below is the earlier Stage 6 baseline and is not directly comparable.
+
+[Results and comparison](docs/results.md) · [Change log](CHANGELOG.md) · [گزارش فارسی](docs/report_fa.md)
 
 ## Held-out evaluation
 
