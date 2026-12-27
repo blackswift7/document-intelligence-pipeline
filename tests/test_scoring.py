@@ -34,6 +34,9 @@ class ScoringTest(unittest.TestCase):
     def test_governing_law_ignores_the_state_prefix_only(self):
         self.assertTrue(same_value("governing_law", "the laws of the State of New York", "New York"))
         self.assertTrue(same_value("governing_law", "England and Wales", "England; Wales"))
+        self.assertTrue(same_value("governing_law", "State of Texas, United States of America", "Texas"))
+        self.assertFalse(same_value("governing_law", "United States", "Texas"))
+        self.assertTrue(same_value("governing_law", "the United States", "United States"))
         self.assertFalse(same_value("governing_law", "New Jersey", "New York"))
         self.assertFalse(same_value("governing_law", "New York", "New York; Delaware"))
 

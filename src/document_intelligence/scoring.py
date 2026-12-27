@@ -18,6 +18,8 @@ JOIN = re.compile(r"\s+together with\s+|\s+and\s+|\s*,\s*", re.I)
 LAW_PREFIX = re.compile(
     r"^(?:the )?(?:laws? of )?(?:the )?(?:(?:state|commonwealth|province) of )?(?:the )?"
 )
+# CUAD labels US states without the country, so "Texas, USA" is the same answer.
+US_SUFFIX = re.compile(r"(?<=\w),?\s+(?:usa|u\.s\.a\.?|united states(?: of america)?)$")
 
 
 def split_role_text(name: str) -> tuple[str, str]:
@@ -99,7 +101,7 @@ def comparable(field: str, value):
         return party_names(value) or None
     if field == "governing_law":
         parts = re.split(r";|/|,?\s+and\s+", value.translate(QUOTES).casefold())
-        return frozenset(filter(None, (plain(LAW_PREFIX.sub("", part.strip())) for part in parts))) or None
+        return frozenset(filter(None, (plain(US_SUFFIX.sub("", LAW_PREFIX.sub("", part.strip()))) for part in parts))) or None
     if field == "renewal_notice_period":
         return value["value"], value["unit"]
     return plain(value) or None

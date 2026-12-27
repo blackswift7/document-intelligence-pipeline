@@ -54,6 +54,7 @@ Native text led this benchmark. A first-page crop can omit the answer, and the s
 - [Local Qwen extraction and development experiment](docs/llm_baseline.md)
 - [Strict field validation and source evidence](docs/evidence_validation.md)
 - [Paired multimodal benchmark and runner usage](docs/modalities.md)
+- [Whole-document passage selection and normalized scoring](docs/page_selection.md)
 - [Decisions and trade-offs](docs/tradeoffs.md)
 
 The repository keeps source code, specifications and aggregate reports. Downloaded PDFs, raw predictions, model weights and temporary outputs belong in ignored local paths. The current demo is a prototype for review, with English OCR and rule-based evidence. Accepted quotes can still miss a party or fail to resolve contradictory clauses, so the audit is an aid for inspection.
