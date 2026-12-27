@@ -38,7 +38,7 @@ python -m venv .venv
 
 1. ‏Poppler و Tesseract را نصب کنید: [راهنمای PDF و OCR](docs/fa/pdf_ocr.md).
 2. مدل رایگان Qwen را دانلود و سرور آن را اجرا کنید: [راهنمای مدل محلی](docs/fa/llm_baseline.md).
-3. در ترمینال دیگری، این دستور را اجرا کنید. برای PDF اسکن‌شده `--method ocr` را اضافه کنید.
+3. در ترمینال دیگری، این دستور را اجرا کنید. برای PDF اسکن‌شده <code dir="ltr">--method ocr</code> را اضافه کنید.
 
 <div dir="ltr">
 
