@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/evidence_validation.md)
+
 # Pydantic validation and page evidence
 
 The validator audits five extracted fields independently. Strict Pydantic adapters check nonblank strings, at least two distinct parties, an ISO calendar date, and a positive integer notice period with a supported unit. A separate evidence pass requires a literal source span and an applicable field rule. This keeps a bad value from removing valid sibling fields.

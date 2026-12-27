@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/renewal_notice.md)
+
 # Renewal-notice rules and constrained model output
 
 Development results only. The 102 held-out contracts were not used.

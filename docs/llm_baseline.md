@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/llm_baseline.md)
+
 # Local LLM extraction baseline
 
 The model is Qwen2.5-1.5B-Instruct, quantized to Q4_K_M GGUF and served by llama.cpp on two CPU threads. Four-bit weights fit this Codespace with room for inference, at a possible quality cost compared with full-precision weights or a larger model. The client connects only to IPv4 loopback on a configurable port. No inference provider receives contract text.

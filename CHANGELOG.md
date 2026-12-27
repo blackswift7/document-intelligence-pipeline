@@ -1,7 +1,10 @@
+**English** · [فارسی](CHANGELOG.fa.md)
+
 # Change log
 
 ## 2026-12-27
 
+- All project documentation is also available in Persian, and the README explains how to use and test the system.
 - Withhold model answers the contract does not support, and write named-month dates as YYYY-MM-DD. Development F1 71.3% to 74.1%. [Results](docs/results.md)
 - Find the renewal notice with text rules and constrain the model's output shape. Malformed answers 3/40 to 0/40. [Details](docs/renewal_notice.md)
 - Run all tests on GitHub for every push.

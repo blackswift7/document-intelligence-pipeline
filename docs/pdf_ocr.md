@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/pdf_ocr.md)
+
 # PDF text and OCR baseline
 
 The native path uses Poppler to read the PDF text layer. The OCR path renders a grayscale page with Poppler and reads the pixels with English Tesseract. These independent paths show how each behaves when the PDF text layer is empty or incorrect. OCR runs on CPU and has no API dependency.

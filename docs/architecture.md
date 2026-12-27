@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/architecture.md)
+
 # Architecture
 
 ~~~mermaid

@@ -1,3 +1,5 @@
+**English** · [فارسی](README.fa.md)
+
 # Document Intelligence Pipeline
 
 An end-to-end Python portfolio project that turns commercial contract PDFs into structured JSON with page-level evidence. It compares native PDF text, OCR and direct image input, and keeps model candidates separate from values accepted by the evidence policy.
@@ -22,6 +24,26 @@ python -m venv .venv
 .venv\Scripts\python.exe -m document_intelligence.demo
 ~~~
 
+## Use it on your own PDF
+
+1. Install Poppler and Tesseract: [PDF and OCR guide](docs/pdf_ocr.md).
+2. Download the free Qwen model and start its server: [local model guide](docs/llm_baseline.md).
+3. In another terminal, run the command below. Add `--method ocr` for a scanned PDF.
+
+~~~bash
+.venv/bin/python -m document_intelligence.llm_extraction input.pdf
+~~~
+
+It prints the five fields as JSON. Answers the contract does not support become null and are listed separately. The contract text stays on your machine.
+
+## Test the system
+
+~~~bash
+.venv/bin/python -m unittest discover -s tests -v
+~~~
+
+This runs the automated tests. Tests that need Poppler or Tesseract are skipped when those tools are missing. GitHub runs the same tests on every push with both installed. To measure answer quality on real contracts, see "Reproduce" in the [results](docs/results.md).
+
 ## Pipeline
 
 1. Extract native text with Poppler or render pages and apply English Tesseract OCR. Preserve physical, 1-based page numbers.
@@ -36,7 +58,7 @@ See the [architecture and design boundaries](docs/architecture.md) for the full 
 
 F1 on the same 40 development contracts rose from **58.8%** to **74.1%** (precision 74.6%, recall 73.6%) with a local 1.5B model and normalized scoring. The closest published study reports 0.66-0.77 for basic and 0.80-0.84 for improved methods with larger models, on a similar but not identical task. This pipeline has not been run on the held-out contracts; the table below is the earlier Stage 6 baseline and is not directly comparable.
 
-[Results and comparison](docs/results.md) · [Change log](CHANGELOG.md) · [گزارش فارسی](docs/report_fa.md)
+[Results and comparison](docs/results.md) · [Change log](CHANGELOG.md) · [Simple report](docs/report.md)
 
 ## Held-out evaluation
 
@@ -50,11 +72,7 @@ The CUAD split contains **408 development contracts** and **102 held-out contrac
 
 Native text led this benchmark. A first-page crop can omit the answer, and the same result does not establish how a larger vision model or full-document context would perform. The test report records field-level values, incomplete responses, and a conservative unverified-claim proxy. Repeated scoring of the same predictions reproduced the report byte-for-byte. [Protocol](docs/modalities.md) · [Held-out metrics](evaluation/modalities_test.json)
 
-## Reproduce and inspect
-
-~~~bash
-.venv/bin/python -m unittest discover -s tests -v
-~~~
+## More documentation
 
 - [CUAD data, labels and split](docs/cuad.md)
 - [Native PDF and OCR baseline](docs/pdf_ocr.md)

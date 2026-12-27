@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/tradeoffs.md)
+
 # Project decisions and trade-offs
 
 | Decision | Why we chose it | Cost, limitation, or alternative deferred |

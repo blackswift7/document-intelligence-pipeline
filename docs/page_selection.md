@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/page_selection.md)
+
 # Whole-document passage selection and normalized scoring
 
 Development results only. The 102 held-out contracts were not used, and the [Stage 6 results](modalities.md) are unchanged.

@@ -1,3 +1,5 @@
+[English](report.md) · **فارسی**
+
 <div dir="rtl">
 
 # گزارش ساده‌ی پروژه

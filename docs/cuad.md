@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/cuad.md)
+
 # CUAD v1 data and evaluation design
 
 CUAD v1 is published by The Atticus Project under CC BY 4.0. Attribute the original dataset and identify changes when sharing the derived manifest. The project normalizes selected annotations and assigns development and test roles from the official benchmark partition.

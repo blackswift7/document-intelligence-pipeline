@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/modalities.md)
+
 # Paired first-page modality benchmark
 
 The benchmark uses the same SmolVLM-500M-Instruct Q8_0 weights and schema-constrained prompt with three input paths. The model and vision projector run on the two-core Codespace using llama.cpp b13368, with no paid inference API. This controls for model identity while measuring the practical behavior of each input pipeline. It is a small-model, first-page benchmark, not a full-document extraction result.

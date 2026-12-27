@@ -1,3 +1,5 @@
+**English** · [فارسی](fa/demo.md)
+
 # Contract review demo
 
 ## Start privately

@@ -1,4 +1,13 @@
+**English** · [فارسی](fa/results.md)
+
 # Results and comparison with published work
+
+## What the measures mean
+
+- **Precision:** of the answers the system gave, the share that were right.
+- **Recall:** of the answers present in the contracts, the share it found correctly.
+- **F1:** one score combining precision and recall. 100% is perfect.
+- **Malformed:** a response with the wrong shape, which cannot be used.
 
 ## Development progress
 
@@ -42,6 +51,8 @@ These are not like-for-like: fields, contracts, models and matching rules differ
 The [Stage 6 held-out result](modalities.md) of 18.45% F1 used another model, only the first page, and the exact rule. The current pipeline has not been run on the 102 held-out contracts, so 74.1% is a development result.
 
 ## Reproduce
+
+First prepare CUAD and the model server with the [local model guide](llm_baseline.md).
 
 ~~~bash
 .venv/bin/python scripts/compare_contexts.py --contracts 40 --model "Qwen2.5-1.5B-Instruct Q4_K_M"
