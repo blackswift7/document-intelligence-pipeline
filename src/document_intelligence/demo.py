@@ -16,7 +16,8 @@ from document_intelligence.validate_extraction import audit_prediction
 
 MAX_PDF_BYTES = 8 * 1024 * 1024
 MAX_BODY_BYTES = 12 * 1024 * 1024
-MAX_PAGES = 12
+# OCR takes seconds per page; reading a native text layer takes milliseconds.
+MAX_PAGES = {"native": 150, "ocr": 12}
 STATIC = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -71,11 +72,11 @@ def review_upload(payload: object, model_port: int) -> dict:
     with TemporaryDirectory(prefix="contract-demo-") as temporary:
         pdf = Path(temporary) / "input.pdf"
         pdf.write_bytes(pdf_data)
-        pages = extract_pdf(pdf, method, max_pages=MAX_PAGES)
+        pages = extract_pdf(pdf, method, max_pages=MAX_PAGES[method])
     origin = "Supplied JSON"
     if prediction is None:
         try:
-            output = request_fields(pages, "guided_prompt", port=model_port)
+            output = request_fields(pages, "guided_fields", port=model_port)
         except ConnectionRefusedError as error:
             raise ConnectionError("Start the local text model or supply candidate JSON.") from error
         if output["finish_reason"] != "stop":

@@ -1,0 +1,97 @@
+{
+  "context_characters": 6000,
+  "contracts": 408,
+  "evidence_in_context": {
+    "check": {
+      "baseline": {
+        "agreement_date": 0.8871,
+        "document_name": 0.995,
+        "governing_law": 0.0449,
+        "parties": 0.99,
+        "renewal_notice_period": 0.2549
+      },
+      "guided_fields": {
+        "agreement_date": 0.8871,
+        "document_name": 0.995,
+        "governing_law": 0.9944,
+        "parties": 0.995,
+        "renewal_notice_period": 0.8431
+      },
+      "guided_prompt": {
+        "agreement_date": 0.8871,
+        "document_name": 0.995,
+        "governing_law": 0.0449,
+        "parties": 0.99,
+        "renewal_notice_period": 0.2549
+      },
+      "guided_ranked": {
+        "agreement_date": 0.9194,
+        "document_name": 1.0,
+        "governing_law": 0.7697,
+        "parties": 0.995,
+        "renewal_notice_period": 0.5294
+      },
+      "stage_6_first_page": {
+        "agreement_date": 0.8602,
+        "document_name": 0.995,
+        "governing_law": 0.0056,
+        "parties": 0.99,
+        "renewal_notice_period": 0.098
+      }
+    },
+    "tune": {
+      "baseline": {
+        "agreement_date": 0.9319,
+        "document_name": 0.9952,
+        "governing_law": 0.0511,
+        "parties": 1.0,
+        "renewal_notice_period": 0.2273
+      },
+      "guided_fields": {
+        "agreement_date": 0.9162,
+        "document_name": 0.976,
+        "governing_law": 0.9886,
+        "parties": 1.0,
+        "renewal_notice_period": 0.9091
+      },
+      "guided_prompt": {
+        "agreement_date": 0.9319,
+        "document_name": 0.9952,
+        "governing_law": 0.0511,
+        "parties": 1.0,
+        "renewal_notice_period": 0.2273
+      },
+      "guided_ranked": {
+        "agreement_date": 0.9215,
+        "document_name": 0.9904,
+        "governing_law": 0.7386,
+        "parties": 1.0,
+        "renewal_notice_period": 0.5682
+      },
+      "stage_6_first_page": {
+        "agreement_date": 0.9058,
+        "document_name": 0.976,
+        "governing_law": 0.0227,
+        "parties": 0.9952,
+        "renewal_notice_period": 0.1591
+      }
+    }
+  },
+  "labeled": {
+    "check": {
+      "agreement_date": 186,
+      "document_name": 200,
+      "governing_law": 178,
+      "parties": 200,
+      "renewal_notice_period": 51
+    },
+    "tune": {
+      "agreement_date": 191,
+      "document_name": 208,
+      "governing_law": 176,
+      "parties": 207,
+      "renewal_notice_period": 44
+    }
+  },
+  "split": "development"
+}

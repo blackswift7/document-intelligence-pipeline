@@ -35,6 +35,13 @@ class DemoTest(unittest.TestCase):
         self.assertEqual(result["origin"], "Supplied JSON")
         self.assertFalse(paths[0].exists())
 
+    def test_native_text_reads_beyond_the_ocr_page_limit(self):
+        payload = {"name": "long.pdf", "pdf": base64.b64encode(b"%PDF-1.4").decode(), "prediction": {}}
+        with patch("document_intelligence.demo.extract_pdf",
+                   return_value=[ExtractedPage(1, "native", "Text")]) as extract:
+            review_upload(payload, 8081)
+        self.assertEqual(extract.call_args.kwargs["max_pages"], 150)
+
     def test_invalid_upload_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Upload a PDF"):
             review_upload({"name": "false.pdf", "pdf": "bm90IGEgUERG"}, 8081)

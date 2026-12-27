@@ -10,10 +10,11 @@ from pathlib import Path
 from time import perf_counter
 
 from document_intelligence.cuad_fields import FIELDS
-from document_intelligence.llm_extraction import VARIANTS, request_fields
+from document_intelligence.llm_extraction import request_fields
 from document_intelligence.pdf_extraction import extract_pdf
 from document_intelligence.prepare_cuad import write_json
 
+VARIANTS = ("baseline", "guided_prompt", "guided_ranked")
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct-GGUF (Q4_K_M)"
 
 

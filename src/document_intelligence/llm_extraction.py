@@ -8,6 +8,7 @@ from http.client import HTTPConnection
 from pathlib import Path
 
 from document_intelligence.cuad_fields import FIELDS
+from document_intelligence.page_selection import select_context
 from document_intelligence.pdf_extraction import ExtractedPage, extract_pdf
 
 CONTEXT_CHARS = 6000
@@ -20,9 +21,10 @@ CUES = (
     re.compile(r"made (?:as of|and entered)|entered into|by and between", re.I),
 )
 VARIANTS = {
-    "baseline": (False, False),
-    "guided_prompt": (True, False),
-    "guided_ranked": (True, True),
+    "baseline": (False, "opening"),
+    "guided_prompt": (True, "opening"),
+    "guided_ranked": (True, "ranked"),
+    "guided_fields": (True, "fields"),
 }
 
 SYSTEM_PROMPT = (
@@ -44,9 +46,11 @@ GUIDED_PROMPT = """Return these fields:
 - renewal_notice_period: an object with integer value and unit (days, weeks, months, years). Use only the notice required to prevent renewal, not the renewal term or a general termination notice. Use null for conflicting durations or absent evidence."""
 
 
-def context_for(pages: Sequence[ExtractedPage], ranked: bool) -> str:
+def context_for(pages: Sequence[ExtractedPage], strategy: str) -> str:
     """Pack page-tagged excerpts into the same character budget for each variant."""
-    if not ranked:
+    if strategy == "fields":
+        return select_context(pages, CONTEXT_CHARS)
+    if strategy == "opening":
         return "\n\n".join(f"[Page {page.page}]\n{page.text}" for page in pages if page.text.strip())[:CONTEXT_CHARS]
 
     chunks = []
@@ -100,8 +104,8 @@ def parse_fields(content: str) -> dict:
 
 
 def request_fields(pages: Sequence[ExtractedPage], variant: str, port: int = 8081) -> dict:
-    guided, ranked = VARIANTS[variant]
-    context = context_for(pages, ranked)
+    guided, strategy = VARIANTS[variant]
+    context = context_for(pages, strategy)
     prompt = GUIDED_PROMPT if guided else BASIC_PROMPT
     request = {
         "messages": [

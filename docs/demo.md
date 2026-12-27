@@ -18,7 +18,7 @@ Open the printed loopback address locally. In Codespaces, use the Ports panel to
 
 ## Use a PDF
 
-Install Poppler and, for OCR, Tesseract and its English language data using the [PDF/OCR guide](pdf_ocr.md). Select a PDF and choose native text or OCR. The demo accepts files up to 8 MiB and processes the first 12 physical pages. Later pages are outside the evidence search. The source panel shows extracted text with physical page numbers. PDF layout is outside this view.
+Install Poppler and, for OCR, Tesseract and its English language data using the [PDF/OCR guide](pdf_ocr.md). Select a PDF and choose native text or OCR. The demo accepts files up to 8 MiB and processes the first 150 physical pages of native text, or the first 12 with OCR. Later pages are outside the evidence search. The source panel shows extracted text with physical page numbers. PDF layout is outside this view.
 
 You can either paste a candidate object into **Supply candidate JSON** or leave it empty to run the local model. This example candidate object illustrates all five keys:
 
@@ -32,6 +32,6 @@ You can either paste a candidate object into **Supply candidate JSON** or leave 
 }
 ~~~
 
-For inference, start the Qwen llama.cpp server from the [local model guide](llm_baseline.md) in another terminal. Keep its port private. The demo uses port 8081 by default, configurable via --model-port. It uses the guided text prompt and accepts only fields that pass the existing audit. No external inference API is called.
+For inference, start the Qwen llama.cpp server from the [local model guide](llm_baseline.md) in another terminal. Keep its port private. The demo uses port 8081 by default, configurable via --model-port. It uses the guided prompt with [passages selected from the whole document](page_selection.md) and accepts only fields that pass the existing audit. No external inference API is called.
 
 The server binds to loopback. Uploaded PDF bytes are processed in a temporary directory, removed after extraction, and excluded from the repository. Results remain in the browser response. This prototype is a single-user workspace demo. A public deployment would require a separate security and operations design. Use trusted PDFs and the authenticated private workspace.

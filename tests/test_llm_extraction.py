@@ -13,8 +13,8 @@ class LlmExtractionTest(unittest.TestCase):
         pages = [ExtractedPage(number, "native", "Ordinary contract text. " * 150)
                  for number in range(1, 5)]
         pages.append(ExtractedPage(5, "native", "This agreement is governed by Nevada law."))
-        early = context_for(pages, ranked=False)
-        ranked = context_for(pages, ranked=True)
+        early = context_for(pages, "opening")
+        ranked = context_for(pages, "ranked")
         self.assertNotIn("Nevada", early)
         self.assertIn("[Page 1]", ranked)
         self.assertIn("[Page 5]\nThis agreement is governed by Nevada law.", ranked)
