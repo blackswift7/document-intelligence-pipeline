@@ -106,4 +106,4 @@ CUAD v1 was published by The Atticus Project under CC BY 4.0. This project deriv
 
 ## License
 
-The code is available under the [MIT License](LICENSE). CUAD data and the models have their own licenses.
+The code is available under the [MIT License](LICENSE). CUAD data and the models have their own licenses. The demo includes [Bootstrap](https://getbootstrap.com/), also under the MIT License.

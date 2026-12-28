@@ -2,6 +2,10 @@
 
 # Change log
 
+## 2026-12-28
+
+- Rebuild the demo page with Bootstrap 5.3, stored in the project so it works offline. Fields and source text sit side by side, and there is a dark mode.
+
 ## 2026-12-27
 
 - All project documentation is also available in Persian, and the README explains how to use and test the system.

@@ -3,49 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contract Review | Document Intelligence Pipeline</title>
+  <title>Contract review | Document Intelligence</title>
+  <meta name="description" content="Review the fields extracted from a contract PDF next to the page text that supports them.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/bootstrap.min.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Document Intelligence</span><span class="top-label">Contract review</span></div>
+  <header class="navbar border-bottom">
+    <div class="container-fluid wrap px-3 px-md-4">
+      <span class="d-flex align-items-center gap-2 fw-semibold"><img class="brand-mark" src="/icon.svg" alt="" width="28" height="28">Document Intelligence</span>
+      <button id="theme" class="btn btn-sm btn-quiet" type="button">Dark mode</button>
+    </div>
   </header>
-  <main class="wrap">
-    <section class="intro" aria-labelledby="page-title">
-      <div><h1 id="page-title">Contract review</h1><p>Inspect extracted fields, accepted JSON, and the page evidence behind each decision.</p></div>
-      <button id="example" class="button secondary" type="button">Load example</button>
-    </section>
-    <form id="review-form" class="panel upload">
-      <div class="form-row">
-        <label class="file-field">Contract PDF<input id="pdf" type="file" accept="application/pdf,.pdf" required></label>
-        <label>Extraction method<select id="method"><option value="native">Native PDF text</option><option value="ocr">English OCR</option></select></label>
-        <button id="submit" class="button primary" type="submit">Review PDF</button>
+  <main class="container-fluid wrap px-3 px-md-4 py-4 py-md-5">
+    <h1 class="h2 fw-bold mb-2">Contract review</h1>
+    <p class="text-body-secondary mb-4">Check each extracted field against the page text that supports it.</p>
+
+    <form id="review-form" class="card" novalidate>
+      <div class="card-body p-3 p-md-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold" for="pdf">Contract PDF</label>
+            <input id="pdf" class="form-control" type="file" accept="application/pdf,.pdf" aria-describedby="hint">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-semibold" for="method">Read the pages as</label>
+            <select id="method" class="form-select"><option value="native">Native PDF text</option><option value="ocr">English OCR (scans)</option></select>
+          </div>
+          <div class="col-md-3 d-grid"><button id="submit" class="btn btn-primary" type="submit">Review PDF</button></div>
+        </div>
+        <p id="hint" class="form-text mt-2 mb-2">Up to 8 MiB. Reads the first 150 pages of text PDFs, or 12 with OCR.</p>
+        <details>
+          <summary class="small fw-semibold">Supply candidate JSON</summary>
+          <label class="form-label small mt-2" for="prediction">Field values to check. Leave this empty to extract them with the local text model, which must be running.</label>
+          <textarea id="prediction" class="form-control font-monospace small" rows="4" spellcheck="false" placeholder='{"document_name": "Services Agreement"}'></textarea>
+        </details>
       </div>
-      <details class="json-input">
-        <summary>Supply candidate JSON</summary>
-        <label class="sr-only" for="prediction">Candidate JSON object</label>
-        <textarea id="prediction" rows="4" spellcheck="false" placeholder='{"document_name": "Services Agreement"}'></textarea>
-      </details>
-      <p class="hint">Up to 8 MiB. Reads the first 150 pages of text PDFs, or 12 with OCR. Reviewing without supplied JSON requires the local text model.</p>
     </form>
-    <p id="status" class="notice" role="status" aria-live="polite">Loading example…</p>
-    <section id="report" hidden aria-labelledby="contract-title">
-      <div class="report-head"><div><p id="origin" class="context"></p><h2 id="contract-title"></h2></div><p id="count" class="count"></p></div>
-      <div class="workspace">
-        <section class="panel field-panel" aria-labelledby="field-title">
-          <div class="panel-head"><h3 id="field-title">Field review</h3></div>
-          <div id="fields" class="field-list"></div>
-        </section>
-        <div class="right">
-          <section class="panel json-panel" aria-labelledby="json-title">
-            <div class="panel-head"><h3 id="json-title">Accepted JSON</h3><button id="copy" class="button quiet" type="button">Copy JSON</button></div>
-            <pre id="json" tabindex="0"></pre>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-3">
+      <p id="status" class="mb-0 text-body-secondary" role="status">Loading example…</p>
+      <button id="example" class="btn btn-sm btn-quiet" type="button">Load example</button>
+    </div>
+
+    <section id="report" aria-labelledby="contract-title" hidden>
+      <div class="row g-2 align-items-end mb-3">
+        <div class="col-md-8">
+          <h2 id="contract-title" class="h3 mb-1 text-break-anywhere"></h2>
+          <p id="origin" class="text-body-secondary mb-0"></p>
+        </div>
+        <p id="count" class="col-md-4 text-md-end fw-semibold mb-0"></p>
+      </div>
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-6">
+          <section class="card" aria-labelledby="field-title">
+            <div class="card-header bg-transparent py-3"><h3 id="field-title" class="h6 mb-0">Field review</h3></div>
+            <div id="fields"></div>
           </section>
-          <section id="source" class="panel source-panel" aria-labelledby="source-title">
-            <div class="panel-head"><h3 id="source-title">Source text</h3><nav id="pages" class="page-nav" aria-label="Source pages"></nav></div>
-            <p id="source-caption" class="source-caption"></p>
-            <pre id="text" tabindex="0"></pre>
+        </div>
+        <div class="col-lg-6">
+          <section id="source" class="card" aria-labelledby="source-title">
+            <div class="card-header bg-transparent py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <h3 id="source-title" class="h6 mb-0 py-2">Source text</h3>
+              <nav id="pages" class="d-flex flex-wrap gap-2" aria-label="Source pages"></nav>
+            </div>
+            <div class="card-body">
+              <p id="source-caption" class="small text-body-secondary mb-2"></p>
+              <pre id="text" class="document mb-0" role="region" aria-label="Page text" tabindex="0"></pre>
+            </div>
+          </section>
+          <section class="card mt-3" aria-labelledby="json-title">
+            <div class="card-header bg-transparent py-2 d-flex align-items-center justify-content-between gap-2">
+              <h3 id="json-title" class="h6 mb-0">Accepted JSON</h3>
+              <button id="copy" class="btn btn-sm btn-quiet" type="button">Copy JSON</button>
+            </div>
+            <pre id="json" class="code card-body mb-0 small" role="region" aria-label="JSON values" tabindex="0"></pre>
           </section>
         </div>
       </div>

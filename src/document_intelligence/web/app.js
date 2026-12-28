@@ -26,12 +26,13 @@ let busy = false;
 function notice(message, error = false) {
   const status = element("status");
   status.textContent = message;
-  status.classList.toggle("error", error);
+  status.className = error ? "alert alert-danger mb-0 py-2" : "mb-0 text-body-secondary";
 }
 
 function setBusy(next) {
   busy = next;
   element("submit").disabled = next;
+  element("submit").textContent = next ? "Working…" : "Review PDF";
   element("example").disabled = next;
   element("review-form").setAttribute("aria-busy", String(next));
 }
@@ -51,7 +52,7 @@ function renderSource(number, quote = "", jump = false) {
     else button.removeAttribute("aria-current");
   }
   const caption = element("source-caption");
-  caption.textContent = "Page " + number + (quote ? " · Evidence highlighted" : " · Extracted text");
+  caption.textContent = "Page " + number + (quote ? ", evidence highlighted" : ", extracted text");
   const body = element("text");
   const text = quote ? page.text.trim().replace(/\s+/gu, " ") : page.text;
   const index = quote ? text.indexOf(quote) : -1;
@@ -70,8 +71,18 @@ function renderSource(number, quote = "", jump = false) {
   }
 }
 
+// The sign repeats what the colour says, for people who cannot tell the colours apart.
+function statusBadge(status) {
+  const [style, sign] = {verified: ["verified", "✓"], invalid: ["invalid", "✕"]}[status] || ["review", "!"];
+  const badge = node("span", "badge fw-semibold status-" + style);
+  const mark = node("span", "me-1", sign);
+  mark.setAttribute("aria-hidden", "true");
+  badge.append(mark, status[0].toUpperCase() + status.slice(1));
+  return badge;
+}
+
 function displayValue(value) {
-  if (Array.isArray(value)) return value.join(" · ");
+  if (Array.isArray(value)) return value.join("; ");
   if (value !== null && typeof value === "object" && Object.hasOwn(value, "unit")) return String(value.value) + " " + value.unit;
   return typeof value === "string" ? value : JSON.stringify(value);
 }
@@ -81,29 +92,29 @@ function render(data) {
   const audit = data.audit;
   element("report").hidden = false;
   element("contract-title").textContent = data.name;
-  element("origin").textContent = data.origin + " · " + data.pages.length + (data.pages.length === 1 ? " page" : " pages");
+  element("origin").textContent = data.origin + ", " + data.pages.length + (data.pages.length === 1 ? " page" : " pages");
   const verified = Object.values(audit.fields).filter(field => field.status === "verified").length;
-  element("count").textContent = verified + " of " + Object.keys(labels).length + " verified";
+  element("count").textContent = verified + " of " + Object.keys(labels).length + " fields verified";
   element("json").textContent = JSON.stringify(audit.accepted, null, 2);
   const fields = element("fields");
   fields.replaceChildren();
   for (const [key, label] of Object.entries(labels)) {
     const item = audit.fields[key];
-    const article = node("article", "field");
-    const header = node("div", "field-head");
-    header.append(node("h4", "field-name", label), node("span", "badge " + item.status, item.status));
+    const article = node("article", "p-3 border-bottom");
+    const header = node("div", "d-flex align-items-center justify-content-between gap-2 mb-1");
+    header.append(node("h4", "h6 mb-0", label), statusBadge(item.status));
     article.append(header);
     if (item.status === "verified") {
-      article.append(node("p", "value", displayValue(item.value)));
+      article.append(node("p", "mb-0 text-break-anywhere", displayValue(item.value)));
     } else {
       const summary = item.candidate === null ? "No value accepted" : "Withheld candidate: " + (item.status === "invalid" ? JSON.stringify(item.candidate) : displayValue(item.candidate));
-      article.append(node("p", "value muted", summary));
-      if (item.reason) article.append(node("p", "reason", reasons[item.reason] || "The field needs review (" + item.reason + ")."));
+      article.append(node("p", "mb-0 text-break-anywhere", summary));
+      if (item.reason) article.append(node("p", "small text-body-secondary mb-0", reasons[item.reason] || "The field needs review (" + item.reason + ")."));
     }
     if (item.evidence) {
       const {page, quote} = item.evidence;
-      const block = node("blockquote", "evidence");
-      const button = node("button", "link", "Page " + page);
+      const block = node("blockquote", "evidence small text-body-secondary text-break-anywhere ps-3 mt-2 mb-0");
+      const button = node("button", "btn btn-sm btn-quiet me-2", "Page " + page);
       button.type = "button";
       button.setAttribute("aria-label", "Show evidence for " + label.toLowerCase() + " on page " + page);
       button.addEventListener("click", () => renderSource(page, quote, true));
@@ -115,7 +126,7 @@ function render(data) {
   const pages = element("pages");
   pages.replaceChildren();
   for (const page of data.pages) {
-    const button = node("button", "page-button", String(page.page));
+    const button = node("button", "btn btn-sm btn-quiet", String(page.page));
     button.dataset.page = String(page.page);
     button.type = "button";
     button.setAttribute("aria-label", "Read page " + page.page);

@@ -3,6 +3,7 @@
 import argparse
 import base64
 import binascii
+import gzip
 import json
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -20,6 +21,9 @@ MAX_BODY_BYTES = 12 * 1024 * 1024
 MAX_PAGES = {"native": 150, "ocr": 12}
 STATIC = {
     "/": ("index.html", "text/html; charset=utf-8"),
+    "/icon.svg": ("icon.svg", "image/svg+xml"),
+    "/bootstrap.min.css": ("bootstrap.min.css", "text/css; charset=utf-8"),
+    "/theme.js": ("theme.js", "text/javascript; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
 }
@@ -97,13 +101,20 @@ class DemoServer(HTTPServer):
 class DemoHandler(BaseHTTPRequestHandler):
     server: DemoServer
 
-    def send_bytes(self, status: int, content: bytes, content_type: str) -> None:
+    def send_bytes(self, status: int, content: bytes, content_type: str, cache: str = "no-store") -> None:
+        # Bootstrap is about 230 kB, so compress whatever the browser accepts compressed.
+        compress = "gzip" in self.headers.get("Accept-Encoding", "")
+        if compress:
+            content = gzip.compress(content)
         self.send_response(status)
         self.send_header("Content-Type", content_type)
+        self.send_header("Vary", "Accept-Encoding")
+        if compress:
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(content)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'")
         self.end_headers()
         self.wfile.write(content)
 
@@ -117,7 +128,7 @@ class DemoHandler(BaseHTTPRequestHandler):
         elif self.path in STATIC:
             filename, content_type = STATIC[self.path]
             asset = files("document_intelligence").joinpath("web", filename)
-            self.send_bytes(200, asset.read_bytes(), content_type)
+            self.send_bytes(200, asset.read_bytes(), content_type, cache="no-cache")
         else:
             self.send_json(404, {"error": "Page not found."})
 

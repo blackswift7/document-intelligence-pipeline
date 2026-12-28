@@ -126,4 +126,6 @@ python -m venv .venv
 
 کد با [مجوز MIT](LICENSE) در دسترس است. داده‌ی CUAD و مدل‌ها مجوزهای خودشان را دارند.
 
+دمو شامل [Bootstrap](https://getbootstrap.com/) است که آن هم مجوز MIT دارد.
+
 </div>
