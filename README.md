@@ -2,7 +2,26 @@
 
 # Document Intelligence Pipeline
 
+[![Tests](https://github.com/blackswift7/document-intelligence-pipeline/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/blackswift7/document-intelligence-pipeline/actions/workflows/tests.yml)
+
 An end-to-end Python portfolio project that turns commercial contract PDFs into structured JSON with page-level evidence. It compares native PDF text, OCR and direct image input, and keeps model candidates separate from values accepted by the evidence policy.
+
+![Contract review demo with verified and withheld fields, accepted JSON, and source text](docs/images/demo.png)
+
+## Results
+
+Development results on the same 40 contracts, with a local 1.5B model and normalized scoring:
+
+| | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| First version | 57.2% | 60.4% | 58.8% |
+| Current version | 74.6% | 73.6% | **74.1%** |
+
+About a quarter of the answers are still wrong, so a person should review them. The current version has not been run on the 102 held-out contracts.
+
+The closest published study reports 0.66-0.77 for basic and 0.80-0.84 for improved methods with larger models, on a similar but not identical task.
+
+[Results and comparison](docs/results.md) · [Change log](CHANGELOG.md) · [Simple report](docs/report.md)
 
 ## Run the demo
 
@@ -54,13 +73,9 @@ This runs the automated tests. Tests that need Poppler or Tesseract are skipped 
 
 See the [architecture and design boundaries](docs/architecture.md) for the full data flow.
 
-## Current development results
+## Earlier baseline on held-out contracts
 
-F1 on the same 40 development contracts rose from **58.8%** to **74.1%** (precision 74.6%, recall 73.6%) with a local 1.5B model and normalized scoring. The closest published study reports 0.66-0.77 for basic and 0.80-0.84 for improved methods with larger models, on a similar but not identical task. This pipeline has not been run on the held-out contracts; the table below is the earlier Stage 6 baseline and is not directly comparable.
-
-[Results and comparison](docs/results.md) · [Change log](CHANGELOG.md) · [Simple report](docs/report.md)
-
-## Held-out evaluation
+This older test used a different model, only the first page, and stricter scoring, so it is not directly comparable with the results above.
 
 The CUAD split contains **408 development contracts** and **102 held-out contracts**. The paired comparison used SmolVLM-500M-Instruct, the **first page of every held-out contract**, and 501 eligible contract-level annotations. These are development-stage baseline results.
 
@@ -88,3 +103,7 @@ The repository keeps source code, specifications and aggregate reports. Download
 ## Data attribution
 
 CUAD v1 was published by The Atticus Project under CC BY 4.0. This project derives a five-field reference schema, split manifest and aggregate results from the source. It cites Hendrycks et al., *CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review*, NeurIPS 2021. [Dataset](https://www.atticusprojectai.org/cuad/) · [Paper](https://arxiv.org/abs/2103.06268) · [Data license](https://creativecommons.org/licenses/by/4.0/)
+
+## License
+
+The code is available under the [MIT License](LICENSE). CUAD data and the models have their own licenses.
