@@ -46,6 +46,7 @@ The larger model alone did not improve the total. It needed the new prompt.
 
 ## Limits
 
+- Under the stricter exact rule, where "State of Nevada, USA" does not match the label "Nevada", the 7B model is not better: 62.9% F1, against 65.5% for the 1.5B model with the old prompt and 70.4% with the new one. Most of the difference is in governing law.
 - Parties remain the weakest field. Some of its errors come from the labels, such as a misspelled company name.
 - The date gain is not proven. The 7B model gives fewer wrong dates but leaves more empty.
 - The 7B model is about four times slower on a GPU, and took more than 30 seconds per contract on a four-core CPU.
