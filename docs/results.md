@@ -31,6 +31,12 @@ The 95% bootstrap interval for the final F1 is 74.0% to 82.4%. The 7B version ga
 
 The result is lower than the 84.1% on development contracts, mostly in document names and parties. Under the stricter exact rule, F1 is 49.8%, 63.3% and 58.1% in the order of the first table, so the 7B model is not better than the 1.5B model there. No rule or prompt was changed after the test. These contracts can no longer serve as unseen data for later versions.
 
+CUAD contains a few related contracts in both parts. Comparing eight-word sequences, one of the 102 held-out contracts shares 90% of its text with a development contract, and two more share over half. No rule or prompt was tuned on the closest match, and three contracts can move the result only slightly.
+
+## Extraction and the evidence audit
+
+All scores on this page measure the extracted answers. The demo then applies a [stricter audit](evidence_validation.md) that accepts a value only with a matching source quote. On the 40 development contracts below, with the 1.5B model, accepted values had 86.0% precision and 55.6% recall, against 74.6% and 73.6% before the audit. So the demo shows fewer wrong values, and leaves more correct ones for a person to confirm.
+
 ## Development result for the larger model
 
 | On 160 development contracts | Precision | Recall | F1 |

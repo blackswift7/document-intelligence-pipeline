@@ -1,4 +1,4 @@
-"""Serve the private contract review demo and reuse the extraction pipeline."""
+"""Serve the local contract review demo and reuse the extraction pipeline."""
 
 import argparse
 import base64
@@ -6,12 +6,12 @@ import binascii
 import gzip
 import json
 from dataclasses import asdict
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from document_intelligence.llm_extraction import extract_fields
+from document_intelligence.llm_extraction import NO_TEXT, extract_fields, has_text
 from document_intelligence.pdf_extraction import ExtractedPage, ExtractionError, extract_pdf
 from document_intelligence.validate_extraction import audit_prediction
 
@@ -79,6 +79,8 @@ def review_upload(payload: object, model_port: int) -> dict:
         pages = extract_pdf(pdf, method, max_pages=MAX_PAGES[method])
     origin = "Supplied JSON"
     if prediction is None:
+        if not has_text(pages):
+            raise ValueError(NO_TEXT)
         try:
             output = extract_fields(pages, port=model_port)
         except ConnectionRefusedError as error:
@@ -92,7 +94,8 @@ def review_upload(payload: object, model_port: int) -> dict:
     return review(name, pages, prediction, origin)
 
 
-class DemoServer(HTTPServer):
+class DemoServer(ThreadingHTTPServer):
+    # Browsers open spare connections; with one thread, an idle one would block the page.
     def __init__(self, port: int, model_port: int):
         super().__init__(("127.0.0.1", port), DemoHandler)
         self.model_port = model_port

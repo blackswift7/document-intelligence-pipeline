@@ -3,6 +3,7 @@
 import base64
 import gzip
 import re
+import socket
 import threading
 import unittest
 from contextlib import closing
@@ -62,6 +63,9 @@ class DemoTest(unittest.TestCase):
                         response = connection.getresponse()
                         return response.status, response.read()
 
+                # A spare browser connection that sends nothing must not block the page.
+                idle = socket.create_connection(("127.0.0.1", server.server_port))
+                self.addCleanup(idle.close)
                 assets = re.findall(r'(?:src|href)="([^"]+)"', get("/")[1].decode())
                 self.assertIn("/bootstrap.min.css", assets)
                 for asset in assets:

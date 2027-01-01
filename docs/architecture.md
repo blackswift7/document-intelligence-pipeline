@@ -16,7 +16,7 @@ flowchart LR
     P --> E[Field-specific page evidence]
     V --> E
     E --> A[Accepted JSON and audit]
-    A --> D[Private review demo]
+    A --> D[Local review demo]
     R --> M[Direct vision input in benchmark]
 ~~~
 

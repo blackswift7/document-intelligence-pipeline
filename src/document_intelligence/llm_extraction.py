@@ -6,16 +6,18 @@ import re
 import sys
 from collections.abc import Sequence
 from http.client import HTTPConnection
+from importlib.metadata import version
 from pathlib import Path
 
 from document_intelligence.cuad_fields import FIELDS
 from document_intelligence.page_selection import select_context
-from document_intelligence.pdf_extraction import ExtractedPage, extract_pdf
+from document_intelligence.pdf_extraction import ExtractedPage, ExtractionError, extract_pdf
 from document_intelligence.renewal_notice import find_notice
 from document_intelligence.support import withhold_unsupported
 
 CONTEXT_CHARS = 6000
 CHUNK_CHARS = 950
+NO_TEXT = "No readable text was found. If the PDF is a scan, choose OCR."
 CHUNK_OVERLAP = 160
 CUES = (
     re.compile(r"govern(?:ed|ing)\s+(?:by|law)|construed in accordance", re.I),
@@ -85,6 +87,10 @@ STRUCTURED_PROMPT = FIELD_PROMPT.format(
         "venue, address, or location alone is insufficient."
     ),
 )
+
+
+def has_text(pages: Sequence[ExtractedPage]) -> bool:
+    return any(page.text.strip() for page in pages)
 
 
 def context_for(pages: Sequence[ExtractedPage], strategy: str) -> str:
@@ -218,16 +224,24 @@ def extract_fields(pages: Sequence[ExtractedPage], port: int = 8081) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=version("document-intelligence-pipeline"))
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--method", choices=("native", "ocr"), default="native")
     parser.add_argument("--variant", choices=(*VARIANTS, "combined"), default="combined")
     parser.add_argument("--port", type=int, default=8081)
     args = parser.parse_args()
-    pages = extract_pdf(args.pdf, args.method)
-    if args.variant == "combined":
-        result = extract_fields(pages, args.port)
-    else:
-        result = request_fields(pages, args.variant, args.port)
+    try:
+        pages = extract_pdf(args.pdf, args.method)
+        if not has_text(pages):
+            raise ExtractionError(NO_TEXT)
+        if args.variant == "combined":
+            result = extract_fields(pages, args.port)
+        else:
+            result = request_fields(pages, args.variant, args.port)
+    except ConnectionRefusedError:
+        parser.exit(1, f"No model server answers on port {args.port}. Start it first: docs/llm_baseline.md\n")
+    except (OSError, RuntimeError) as error:
+        parser.exit(1, f"Extraction failed: {error}\n")
     if "format_error" in result:
         parser.exit(1, f"Invalid model output: {result['format_error']}\n")
     print(json.dumps(result["fields"], indent=2))
