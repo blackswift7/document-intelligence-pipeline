@@ -10,14 +10,16 @@ An end-to-end Python portfolio project that turns commercial contract PDFs into 
 
 ## Results
 
-Development results on the same 40 contracts, with a local 1.5B model and normalized scoring:
+Development results on 160 contracts that earlier model comparisons had not used, with normalized scoring:
 
 | | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: |
-| First version | 57.2% | 60.4% | 58.8% |
-| Current version | 74.6% | 73.6% | **74.1%** |
+| Previous version, 1.5B model | 79.9% | 77.4% | 78.6% |
+| Current version, 7B model and new prompt | 86.1% | 82.2% | **84.1%** |
 
-About a quarter of the answers are still wrong, so a person should review them. The current version has not been run on the 102 held-out contracts.
+Before that, reading the whole contract, text rules and withholding unsupported answers raised F1 from 58.8% to 74.1% on a different set of 40 contracts, so the two steps should not be added together.
+
+About one answer in seven is still wrong, so a person should review them. The current version has not been run on the 102 held-out contracts.
 
 The closest published study reports 0.66-0.77 for basic and 0.80-0.84 for improved methods with larger models, on a similar but not identical task.
 
@@ -96,6 +98,7 @@ Native text led this benchmark. A first-page crop can omit the answer, and the s
 - [Paired multimodal benchmark and runner usage](docs/modalities.md)
 - [Whole-document passage selection and normalized scoring](docs/page_selection.md)
 - [Renewal-notice rules and constrained model output](docs/renewal_notice.md)
+- [Larger model and shorter answers](docs/model_choice.md)
 - [Decisions and trade-offs](docs/tradeoffs.md)
 
 The repository keeps source code, specifications and aggregate reports. Downloaded PDFs, raw predictions, model weights and temporary outputs belong in ignored local paths. The current demo is a prototype for review, with English OCR and rule-based evidence. Accepted quotes can still miss a party or fail to resolve contradictory clauses, so the audit is an aid for inspection.

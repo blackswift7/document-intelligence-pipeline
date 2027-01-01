@@ -30,11 +30,11 @@ COMBINED_SOURCES = ("llm_extraction.py", "renewal_notice.py", "page_selection.py
 ROOT = Path("artifacts/contexts")
 
 
-def sample(size: int, part: str = "check") -> list[dict]:
+def sample(size: int, part: str = "check", skip: int = 0) -> list[dict]:
     """Take a fixed pseudo-random sample; the "check" half is not used to tune rules."""
     contracts = json.loads(Path("evaluation/cuad_split.json").read_text())["contracts"]
     pool = [item for item in contracts if item["split"] == "development" and half(item["id"]) == part]
-    return sorted(pool, key=lambda item: hashlib.sha256(("sample" + item["id"]).encode()).digest())[:size]
+    return sorted(pool, key=lambda item: hashlib.sha256(("sample" + item["id"]).encode()).digest())[skip:skip + size]
 
 
 def is_valid(field: str, value) -> bool:
@@ -118,6 +118,7 @@ def interval(rows, references, before: str, after: str, draws: int = 2000) -> li
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--contracts", type=int, default=40)
+    parser.add_argument("--skip", type=int, default=0, help="Leave out this many contracts that were used before")
     parser.add_argument("--part", choices=("tune", "check"), default="check", help="Development half to sample")
     parser.add_argument("--model", required=True, help="Model name to record in the report")
     parser.add_argument("--weights", type=Path, default=Path("artifacts/llm/model.gguf"))
@@ -132,7 +133,7 @@ def main() -> None:
     combined_version = hashlib.sha256(b"".join((package / name).read_bytes() for name in COMBINED_SOURCES)).hexdigest()
     folder = ROOT / f"{weights[:12]}-{selector[:12]}"
     rows = []
-    selected = sample(args.contracts, args.part)
+    selected = sample(args.contracts, args.part, args.skip)
     for number, contract in enumerate(selected, 1):
         rows.append(predict(folder / f"{contract['id']}.json", contract, args.variants, combined_version, args.port))
         print(f"{number}/{len(selected)}", *(f"{name}={rows[-1]['variants'][name]['seconds']}s" for name in args.variants),
@@ -140,7 +141,7 @@ def main() -> None:
     references = {row["id"]: row["fields"]
                   for row in json.loads(Path("data/cuad/development_references.json").read_text())}
     results = {variant: tally(rows, references, variant) for variant in args.variants}
-    report = {"split": "development", "part": args.part, "contracts": len(rows), "contract_ids": [row["id"] for row in rows],
+    report = {"split": "development", "part": args.part, "skipped": args.skip, "contracts": len(rows), "contract_ids": [row["id"] for row in rows],
               "model": args.model, "weights_sha256": weights, "page_selection_sha256": selector,
               "context_characters": CONTEXT_CHARS, "results": results,
               "normalized_f1_gain_95_interval": {

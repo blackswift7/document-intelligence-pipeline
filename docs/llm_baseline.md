@@ -7,6 +7,24 @@ The model is Qwen2.5-1.5B-Instruct, quantized to Q4_K_M GGUF and served by llama
 - [Official Qwen model and Apache 2.0 license](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
 - [Official llama.cpp b13368 release](https://github.com/ggml-org/llama.cpp/releases/tag/b13368)
 
+## Recommended model
+
+Qwen2.5-7B-Instruct gives the [best development result](model_choice.md), F1 84.1% against 80.4% for the 1.5B model with the same prompt. Its files take 4.7 GB. These commands download it with the CPU runtime and start the server:
+
+~~~bash
+mkdir -p artifacts/llm/llama
+REV=bb5d59e06d9551d752d08b292a50eb208b07ab1f
+for PART in 1 2; do
+  FILE="qwen2.5-7b-instruct-q4_k_m-0000$PART-of-00002.gguf"
+  curl -fsSL "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/$REV/$FILE" -o "artifacts/llm/$FILE"
+done
+curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz -o artifacts/llm/llama.tar.gz
+tar -xzf artifacts/llm/llama.tar.gz -C artifacts/llm/llama
+artifacts/llm/llama/llama-b13368/llama-server -m artifacts/llm/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf -c 4096 -np 1 --host 127.0.0.1 --port 8081
+~~~
+
+With an NVIDIA GPU, use the two official `ubuntu-cuda` archives of the same release, the runtime and its `cudart` libraries, and add `-ngl 99`. On a computer with little memory or no GPU, the 1.5B model under "Reproduce the run" is the lighter choice. The rest of this page describes the first experiment with that model.
+
 ## Experiment design
 
 All variants use the same Stage 3 development PDFs checked by SHA-256, native text extraction across the whole PDF, a 6,000-character excerpt budget, temperature 0, seed 42, and a 240-token output cap. The three variants change one component at a time:

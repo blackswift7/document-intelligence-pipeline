@@ -2,6 +2,11 @@
 
 # Change log
 
+## 2027-01-01
+
+- Recommend the free Qwen2.5-7B model and ask for shorter titles and place names. F1 78.6% to 84.1% on 160 development contracts, different from the 40 used below. [Details](docs/model_choice.md)
+- Allow ten minutes per answer, so the larger model also works on a slow computer.
+
 ## 2026-12-28
 
 - Rebuild the demo page with Bootstrap 5.3, stored in the project so it works offline. Fields and source text sit side by side, and there is a dark mode.
@@ -14,4 +19,4 @@
 - Run all tests on GitHub for every push.
 - Read the whole contract and choose passages for each field; score with normalized matching. Development F1 58.8% to 71.8%. [Details](docs/page_selection.md)
 
-Each figure is from the same 40 development contracts. The 102 held-out contracts were not used.
+Each 2026 figure is from the same 40 development contracts. The 102 held-out contracts were not used.

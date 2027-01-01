@@ -59,12 +59,32 @@ BASIC_PROMPT = """Return these fields:
 - agreement_date: YYYY-MM-DD string
 - governing_law: string
 - renewal_notice_period: object with integer value and unit (days, weeks, months, years)"""
-GUIDED_PROMPT = """Return these fields:
-- document_name: the contract title, as written in the heading, not its filename.
+FIELD_PROMPT = """Return these fields:
+{title}
 - parties: an array of the legal names of the contracting parties. Omit role labels and third parties.
 - agreement_date: the stated date of the agreement in YYYY-MM-DD format. Do not substitute a different effective, expiry, amendment, or signature date. If the date is incomplete, use null.
-- governing_law: the jurisdiction whose law governs interpretation. A venue, address, or location alone is insufficient.
+{law}
 - renewal_notice_period: an object with integer value and unit (days, weeks, months, years). Use only the notice required to prevent renewal, not the renewal term or a general termination notice. Use null for conflicting durations or absent evidence."""
+GUIDED_PROMPT = FIELD_PROMPT.format(
+    title="- document_name: the contract title, as written in the heading, not its filename.",
+    law=(
+        "- governing_law: the jurisdiction whose law governs interpretation. A venue, address, or location alone is "
+        "insufficient."
+    ),
+)
+# The larger model copied exhibit labels, party names and whole law phrases into its answers.
+STRUCTURED_PROMPT = FIELD_PROMPT.format(
+    title=(
+        "- document_name: the contract title, as written in the heading, not its filename. Give the title only: leave "
+        "out exhibit or appendix labels, dates, and the names of the parties. Keep words that are part of the title, "
+        "such as Form of, Amended and Restated, or an amendment number."
+    ),
+    law=(
+        "- governing_law: the jurisdiction whose law governs interpretation. Give only the place name: the state or "
+        "province, with its country if stated. Leave out words such as the laws of, internal laws, or federal laws. A "
+        "venue, address, or location alone is insufficient."
+    ),
+)
 
 
 def context_for(pages: Sequence[ExtractedPage], strategy: str) -> str:
@@ -138,7 +158,8 @@ def drop_repeats(names: list[str]) -> list[str]:
 def request_fields(pages: Sequence[ExtractedPage], variant: str, port: int = 8081) -> dict:
     guided, strategy = VARIANTS[variant]
     context = context_for(pages, strategy)
-    prompt = GUIDED_PROMPT if guided else BASIC_PROMPT
+    structured = variant == "guided_structured"
+    prompt = STRUCTURED_PROMPT if structured else GUIDED_PROMPT if guided else BASIC_PROMPT
     request = {
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -147,12 +168,11 @@ def request_fields(pages: Sequence[ExtractedPage], variant: str, port: int = 808
         "temperature": 0, "seed": 42, "max_tokens": 240, "stream": False,
         "response_format": {"type": "json_object"},
     }
-    structured = variant == "guided_structured"
     if structured:
         request["max_tokens"] = STRUCTURED_MAX_TOKENS
         request["response_format"] = {
             "type": "json_schema", "json_schema": {"name": "contract", "schema": OUTPUT_SCHEMA}}
-    connection = HTTPConnection("127.0.0.1", port, timeout=120)
+    connection = HTTPConnection("127.0.0.1", port, timeout=600)  # a 7B model on two CPU cores is slow
     try:
         connection.request("POST", "/v1/chat/completions", json.dumps(request), {"Content-Type": "application/json"})
         response = connection.getresponse()

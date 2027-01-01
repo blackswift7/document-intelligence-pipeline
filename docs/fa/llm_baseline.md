@@ -9,6 +9,28 @@
 - [مدل رسمی Qwen با مجوز Apache 2.0](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
 - [نسخه‌ی رسمی llama.cpp b13368](https://github.com/ggml-org/llama.cpp/releases/tag/b13368)
 
+## مدل پیشنهادی
+
+مدل Qwen2.5-7B-Instruct [بهترین نتیجه‌ی توسعه](model_choice.md) را دارد: F1 برابر 84.1% در برابر 80.4% برای مدل 1.5B با همان پرامپت. فایل‌های آن 4.7 گیگابایت است. این دستورها مدل و برنامه‌ی CPU را دانلود و سرور را اجرا می‌کنند:
+
+<div dir="ltr">
+
+~~~bash
+mkdir -p artifacts/llm/llama
+REV=bb5d59e06d9551d752d08b292a50eb208b07ab1f
+for PART in 1 2; do
+  FILE="qwen2.5-7b-instruct-q4_k_m-0000$PART-of-00002.gguf"
+  curl -fsSL "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/$REV/$FILE" -o "artifacts/llm/$FILE"
+done
+curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz -o artifacts/llm/llama.tar.gz
+tar -xzf artifacts/llm/llama.tar.gz -C artifacts/llm/llama
+artifacts/llm/llama/llama-b13368/llama-server -m artifacts/llm/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf -c 4096 -np 1 --host 127.0.0.1 --port 8081
+~~~
+
+</div>
+
+اگر GPU از نوع NVIDIA دارید، از دو بایگانی رسمی <code dir="ltr">ubuntu-cuda</code> همان نسخه، یعنی برنامه و کتابخانه‌های <code dir="ltr">cudart</code>، استفاده و <code dir="ltr">-ngl 99</code> را اضافه کنید. برای کامپیوتر کم‌حافظه یا بدون GPU، مدل 1.5B در بخش «تکرار اجرا» سبک‌تر است. بقیه‌ی این صفحه اولین آزمایش با همان مدل را شرح می‌دهد.
+
 ## طراحی آزمایش
 
 همه‌ی نسخه‌ها از همان PDFهای توسعه‌ی مرحله‌ی 3 با بررسی SHA-256، متن کل PDF، سقف 6,000 نویسه، دمای 0، seed برابر 42 و سقف خروجی 240 توکن استفاده می‌کنند. سه نسخه هر بار یک بخش را تغییر می‌دهند:

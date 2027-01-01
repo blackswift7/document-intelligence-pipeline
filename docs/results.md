@@ -9,7 +9,18 @@
 - **F1:** one score combining precision and recall. 100% is perfect.
 - **Malformed:** a response with the wrong shape, which cannot be used.
 
-## Development progress
+## Current result
+
+| On 160 development contracts | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| Previous version, 1.5B model | 79.9% | 77.4% | 78.6% |
+| Current version, 7B model and new prompt | 86.1% | 82.2% | **84.1%** |
+
+The 95% interval for the gain is 3.0 to 8.1 points. [Method, fields and limits](model_choice.md).
+
+## Earlier progress with the 1.5B model
+
+These are 40 other contracts, so do not compare the numbers directly with the table above.
 
 Qwen2.5-1.5B-Instruct Q4_K_M on the same 40 development contracts, from the half not used to tune the rules. Two small exceptions: a country-name scoring rule and four renewal clauses were looked at in this sample earlier, as noted in the linked pages. Normalized scoring; [full report](../evaluation/supported_answers_dev.json).
 
@@ -41,18 +52,18 @@ It reduced wrong answers from 49 to 36 and lost one correct date. On 40 tuning c
 
 | Work | Task | Result |
 | --- | --- | --- |
-| This project | 5 CUAD fields, 1.5B model on CPU, 40 development contracts | F1 0.74 |
+| This project | 5 CUAD fields, local 7B model, 160 development contracts | F1 0.84 |
 | [Metadata Extraction Leveraging LLMs](https://arxiv.org/abs/2510.19334) | About 8 similar CUAD fields, large hosted models | F1 0.66-0.77 basic, 0.80-0.84 improved |
 | [ContractEval](https://arxiv.org/abs/2508.03080) | All 41 CUAD clause types, 102 test contracts | F1 0.64 GPT-4.1 mini, 0.54 Qwen3 8B, 0.19 Gemma 3 4B |
 | [CUAD paper](https://arxiv.org/abs/2103.06268) | All 41 clause types, trained models | 47.8% AUPR, a different measure |
 
-These are not like-for-like: fields, contracts, models and matching rules differ. The first published row is the closest task, and its improved results remain higher than ours. ContractEval covers far more and harder clause types, so a higher number here does not mean a better system.
+These are not like-for-like: fields, contracts, models and matching rules differ. The first published row is the closest task, and our result is in the range of its improved methods. ContractEval covers far more and harder clause types, so a higher number here does not mean a better system.
 
-The [Stage 6 held-out result](modalities.md) of 18.45% F1 used another model, only the first page, and the exact rule. The current pipeline has not been run on the 102 held-out contracts, so 74.1% is a development result.
+The [Stage 6 held-out result](modalities.md) of 18.45% F1 used another model, only the first page, and the exact rule. The current pipeline has not been run on the 102 held-out contracts, so 84.1% is a development result.
 
 ## Reproduce
 
-First prepare CUAD and the model server with the [local model guide](llm_baseline.md).
+The command for the current result is in [Larger model and shorter answers](model_choice.md). For the earlier table, prepare CUAD and the 1.5B server with the [local model guide](llm_baseline.md). Its last two rows used the older prompt, so check out commit `55e40fd` to reproduce them exactly.
 
 ~~~bash
 .venv/bin/python scripts/compare_contexts.py --contracts 40 --model "Qwen2.5-1.5B-Instruct Q4_K_M"
