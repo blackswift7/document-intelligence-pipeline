@@ -6,6 +6,8 @@
 
 An end-to-end Python portfolio project that turns commercial contract PDFs into structured JSON with page-level evidence. It compares native PDF text, OCR and direct image input, and keeps model candidates separate from values accepted by the evidence policy.
 
+**[Open the live page](https://blackswift7.github.io/document-intelligence/)** to browse saved results from real contracts, with no installation.
+
 ![Contract review demo with verified and withheld fields, accepted JSON, and source text](docs/images/demo.png)
 
 ## Results
