@@ -9,7 +9,7 @@ The model is Qwen2.5-1.5B-Instruct, quantized to Q4_K_M GGUF and served by llama
 
 ## Recommended model
 
-Qwen2.5-7B-Instruct gives the [best development result](model_choice.md), F1 84.1% against 80.4% for the 1.5B model with the same prompt. Its files take 4.7 GB. These commands download it with the CPU runtime and start the server:
+Qwen2.5-7B-Instruct gives the best result in the [final test](results.md), F1 78.3% against 72.6% for the 1.5B model. See [how it was chosen](model_choice.md). Its files take 4.7 GB. These commands download it with the CPU runtime and start the server:
 
 ~~~bash
 mkdir -p artifacts/llm/llama

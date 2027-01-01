@@ -21,7 +21,24 @@ This project reads a contract PDF and finds five things: the contract name, the 
 - **F1:** one score combining the two. It is high only when both are good. 100% is perfect.
 - **Broken answer:** an answer with the wrong format, which cannot be used.
 
-## Latest improvement on 160 other contracts
+## Final test on 102 new contracts
+
+These contracts were kept aside until the end and used once.
+
+| Measure | First version | Now, 7B model |
+| --- | ---: | ---: |
+| Precision | 58.6% | 80.3% |
+| Recall | 58.5% | 76.5% |
+| **F1** | **58.6%** | **78.3%** |
+| Wrong answers | 158 | 72 |
+| Governing law F1 | 22.7% | 89.6% |
+| Date F1 | 81.1% | 83.1% |
+| Parties F1 | 56.0% | 62.7% |
+| Contract name F1 | 77.0% | 83.2% |
+
+This is the official result of the project. With the small 1.5B model, the current version reached 72.6%.
+
+## Development test on 160 other contracts
 
 | Measure | 1.5B model | 7B model, new prompt |
 | --- | ---: | ---: |
@@ -55,14 +72,14 @@ The contract name got slightly worse. Renewal notice reached 78.5% in a separate
 
 | Work | Result (F1) |
 | --- | --- |
-| This project, free 7B model | 0.84 |
+| This project, free 7B model, final test | 0.78 |
 | [Closest study](https://arxiv.org/abs/2510.19334), large models | 0.66 to 0.77 basic, **0.80 to 0.84** improved |
 | [ContractEval](https://arxiv.org/abs/2508.03080), all 41 clause types | 0.64 for GPT-4.1 mini and 0.54 for Qwen3 8B |
 
-Our result is in the range of the closest study's improved methods. It is higher than ContractEval's, but their task is much harder, so this does not mean our system is better. The fields, contracts and scoring differ, so the comparison is approximate.
+Our result is just above the closest study's basic methods and below its improved ones. It is higher than ContractEval's, but their task is much harder, so this does not mean our system is better. The fields, contracts and scoring differ, so the comparison is approximate.
 
 ## Limits
 
-- All results are from development contracts.
-- The new system has not been run on the 102 final test contracts. Their earlier result (18.45%) used another model, only the first page and stricter scoring, and should not be compared directly with 84%.
-- About one answer in seven is still wrong, so a person should review them.
+- The final score is lower than the 84.1% in development. With 102 contracts, the likely range is 74.0% to 82.4%.
+- An older result on the same 102 contracts (18.45%) used another model, only the first page and stricter scoring, and should not be compared directly with 78.3%.
+- About one answer in five is still wrong, so a person should review them.

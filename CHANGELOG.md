@@ -4,6 +4,7 @@
 
 ## 2027-01-01
 
+- Run the final test once on the 102 held-out contracts. F1 78.3% with the 7B model, against 58.6% for the first version. [Results](docs/results.md)
 - Recommend the free Qwen2.5-7B model and ask for shorter titles and place names. F1 78.6% to 84.1% on 160 development contracts, different from the 40 used below. [Details](docs/model_choice.md)
 - Allow ten minutes per answer, so the larger model also works on a slow computer.
 

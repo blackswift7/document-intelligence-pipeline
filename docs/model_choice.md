@@ -50,7 +50,7 @@ The larger model alone did not improve the total. It needed the new prompt.
 - Parties remain the weakest field. Some of its errors come from the labels, such as a misspelled company name.
 - The date gain is not proven. The 7B model gives fewer wrong dates but leaves more empty.
 - The 7B model is about four times slower on a GPU, and took more than 30 seconds per contract on a four-core CPU.
-- These are development results. The 102 held-out contracts were not used.
+- These are development results. On the 102 held-out contracts, the 7B version later reached 78.3% F1 and the 1.5B version 72.6%. See the [final test](results.md).
 
 ## Reproduce
 

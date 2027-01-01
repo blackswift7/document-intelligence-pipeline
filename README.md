@@ -10,16 +10,15 @@ An end-to-end Python portfolio project that turns commercial contract PDFs into 
 
 ## Results
 
-Development results on 160 contracts that earlier model comparisons had not used, with normalized scoring:
+Final test on the 102 held-out contracts, run once after the pipeline was frozen, with normalized scoring:
 
 | | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: |
-| Previous version, 1.5B model | 79.9% | 77.4% | 78.6% |
-| Current version, 7B model and new prompt | 86.1% | 82.2% | **84.1%** |
+| First version, 1.5B model | 58.6% | 58.5% | 58.6% |
+| Current version, 1.5B model | 72.9% | 72.3% | 72.6% |
+| Current version, 7B model | 80.3% | 76.5% | **78.3%** |
 
-Before that, reading the whole contract, text rules and withholding unsupported answers raised F1 from 58.8% to 74.1% on a different set of 40 contracts, so the two steps should not be added together.
-
-About one answer in seven is still wrong, so a person should review them. The current version has not been run on the 102 held-out contracts.
+The 95% interval for the final F1 is 74.0% to 82.4%. About one answer in five is still wrong, so a person should review them. F1 on development contracts was higher, 84.1%, so use the final test when you quote a result.
 
 The closest published study reports 0.66-0.77 for basic and 0.80-0.84 for improved methods with larger models, on a similar but not identical task.
 

@@ -9,7 +9,29 @@
 - **F1:** one score combining precision and recall. 100% is perfect.
 - **Malformed:** a response with the wrong shape, which cannot be used.
 
-## Current result
+## Final test
+
+The pipeline at commit `48db07b` was run once on all 102 held-out contracts. The three versions, the primary measure (normalized F1 of the 7B version) and the scoring were fixed beforehand, and labels were opened only after every answer was saved. Before the run, the PDFs were only checked for readable text and prompt length. [Full report](../evaluation/final_test.json).
+
+| Version | Precision | Recall | F1 | Wrong answers | Malformed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First version, 1.5B model, first 6,000 characters | 58.6% | 58.5% | 58.6% | 158 | 4/102 |
+| Current version, 1.5B model | 72.9% | 72.3% | 72.6% | 103 | 0/102 |
+| Current version, 7B model | 80.3% | 76.5% | **78.3%** | 72 | 0/102 |
+
+The 95% bootstrap interval for the final F1 is 74.0% to 82.4%. The 7B version gains 15.9 to 23.6 points over the first version and 2.3 to 9.1 points over the current 1.5B version.
+
+| Field | First version F1 | Current, 7B F1 |
+| --- | ---: | ---: |
+| Document name | 77.0% | 83.2% |
+| Parties | 56.0% | 62.7% |
+| Agreement date | 81.1% | 83.1% |
+| Governing law | 22.7% | 89.6% |
+| Renewal notice (13 labels) | 0% | 64.0% |
+
+The result is lower than the 84.1% on development contracts, mostly in document names and parties. Under the stricter exact rule, F1 is 49.8%, 63.3% and 58.1% in the order of the first table, so the 7B model is not better than the 1.5B model there. No rule or prompt was changed after the test. These contracts can no longer serve as unseen data for later versions.
+
+## Development result for the larger model
 
 | On 160 development contracts | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: |
@@ -52,18 +74,18 @@ It reduced wrong answers from 49 to 36 and lost one correct date. On 40 tuning c
 
 | Work | Task | Result |
 | --- | --- | --- |
-| This project | 5 CUAD fields, local 7B model, 160 development contracts | F1 0.84 |
+| This project | 5 CUAD fields, local 7B model, 102 test contracts | F1 0.78 |
 | [Metadata Extraction Leveraging LLMs](https://arxiv.org/abs/2510.19334) | About 8 similar CUAD fields, large hosted models | F1 0.66-0.77 basic, 0.80-0.84 improved |
 | [ContractEval](https://arxiv.org/abs/2508.03080) | All 41 CUAD clause types, 102 test contracts | F1 0.64 GPT-4.1 mini, 0.54 Qwen3 8B, 0.19 Gemma 3 4B |
 | [CUAD paper](https://arxiv.org/abs/2103.06268) | All 41 clause types, trained models | 47.8% AUPR, a different measure |
 
-These are not like-for-like: fields, contracts, models and matching rules differ. The first published row is the closest task, and our result is in the range of its improved methods. ContractEval covers far more and harder clause types, so a higher number here does not mean a better system.
+These are not like-for-like: fields, contracts, models and matching rules differ. The first published row is the closest task, and our result is just above its basic methods and below its improved ones. ContractEval covers far more and harder clause types, so a higher number here does not mean a better system.
 
-The [Stage 6 held-out result](modalities.md) of 18.45% F1 used another model, only the first page, and the exact rule. The current pipeline has not been run on the 102 held-out contracts, so 84.1% is a development result.
+The [Stage 6 held-out result](modalities.md) of 18.45% F1 used another model, only the first page, and the exact rule. Do not compare it directly with the final test above.
 
 ## Reproduce
 
-The command for the current result is in [Larger model and shorter answers](model_choice.md). For the earlier table, prepare CUAD and the 1.5B server with the [local model guide](llm_baseline.md). Its last two rows used the older prompt, so check out commit `55e40fd` to reproduce them exactly.
+The command for the 160-contract development result is in [Larger model and shorter answers](model_choice.md). For the earlier table, prepare CUAD and the 1.5B server with the [local model guide](llm_baseline.md). Its last two rows used the older prompt, so check out commit `55e40fd` to reproduce them exactly.
 
 ~~~bash
 .venv/bin/python scripts/compare_contexts.py --contracts 40 --model "Qwen2.5-1.5B-Instruct Q4_K_M"
